@@ -214,4 +214,20 @@ const jsonLd = [
   :global(.flag) { font-size: 1.15rem; margin-right: 4px; }
   :global(.result-kicker) { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-ink); font-weight: 650; }
   :global(.check-list li) { font-size: .95rem; }
+  :global(.score-card) {
+    border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px;
+    margin-bottom: 22px; background: var(--bg-soft);
+  }
+  :global(.score-top) { display: flex; gap: 24px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+  :global(.score-kicker) { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 650; }
+  :global(.score-line) { display: flex; align-items: baseline; gap: 2px; }
+  :global(#score-num) { font-size: 2.4rem; font-weight: 680; letter-spacing: -.03em; line-height: 1.1; }
+  :global(.score-pct) { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+  :global(.score-label) { font-size: .86rem; color: var(--muted); }
+  :global(.score-bar) { flex: 1; min-width: 200px; height: 8px; border-radius: 100px; background: #dfe6ee; overflow: hidden; }
+  :global(.score-bar span) { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+  :global(.score-checks) { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 14px; }
+  @media (max-width: 700px) { :global(.score-checks) { grid-template-columns: 1fr; } }
+  :global(.score-check) { display: flex; gap: 8px; align-items: flex-start; font-size: .88rem; cursor: pointer; }
+  :global(.score-check input) { margin-top: 3px; accent-color: var(--accent); }
 </style>

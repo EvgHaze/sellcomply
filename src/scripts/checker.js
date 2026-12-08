@@ -163,6 +163,29 @@ function render(scroll = true) {
     d: 'Manufacturers must carry out and keep an internal risk analysis before placing the product on the market (Article 9), and keep technical documentation for 10 years (Article 10).',
   });
 
+  const scoreItems = [
+    ...(state.base === 'non-eu'
+      ? [{ id: 'rp', w: 30, label: 'EU responsible person appointed and named on the product' }]
+      : []),
+    { id: 'epr', w: 35, label: 'EPR registrations issued for the selected markets' },
+    { id: 'labels', w: 20, label: 'Label and listing text in each destination language' },
+    { id: 'risk', w: 15, label: 'Risk assessment and technical file on record' },
+  ];
+  const scoreHtml = `
+        <div class="score-card">
+          <div class="score-top">
+            <div>
+              <div class="score-kicker">Readiness</div>
+              <div class="score-line"><span id="score-num">0</span><span class="score-pct">%</span></div>
+              <div id="score-label" class="score-label">Tick what you already have</div>
+            </div>
+            <div class="score-bar"><span id="score-fill"></span></div>
+          </div>
+          <div class="score-checks">
+            ${scoreItems.map((it) => `<label class="score-check"><input type="checkbox" data-w="${it.w}" /> <span>${esc(it.label)}</span></label>`).join('')}
+          </div>
+        </div>`;
+
   out.innerHTML = `
     <div class="result-box" id="report">
       <div class="result-head">
@@ -174,6 +197,7 @@ function render(scroll = true) {
         </p>
       </div>
       <div class="result-body">
+        ${scoreHtml}
         ${
           m.blockers.length
             ? `<div class="callout warn"><strong>Fix this first.</strong> ${esc(m.blockers[0].text)}<br><br><strong>How:</strong> ${esc(m.blockers[0].fix)}</div>`
@@ -220,6 +244,25 @@ function render(scroll = true) {
         <p class="disclaimer">This report is generated from the information you entered and from public sources checked on 8 December 2026. It is not legal advice. Register formats, fees and scheme operators change — always confirm on the official register before paying.</p>
       </div>
     </div>`;
+
+  const updateScore = () => {
+    const boxes = [...out.querySelectorAll('.score-check input')];
+    const total = boxes.reduce((sum, b) => sum + Number(b.dataset.w), 0) || 1;
+    const got = boxes.filter((b) => b.checked).reduce((sum, b) => sum + Number(b.dataset.w), 0);
+    const pct = Math.round((got / total) * 100);
+    out.querySelector('#score-num').textContent = String(pct);
+    out.querySelector('#score-fill').style.width = pct + '%';
+    out.querySelector('#score-label').textContent =
+      pct >= 100
+        ? 'Ready to list in all selected markets'
+        : pct >= 60
+          ? 'Partly ready — close the remaining items before the next listing'
+          : pct >= 30
+            ? 'Early stage — start with the EU responsible person'
+            : 'Not ready — nothing is in place yet';
+  };
+  out.querySelectorAll('.score-check input').forEach((b) => b.addEventListener('change', updateScore));
+  updateScore();
 
   el('print-btn')?.addEventListener('click', () => window.print());
   if (scroll) out.scrollIntoView({ behavior: 'smooth', block: 'start' });

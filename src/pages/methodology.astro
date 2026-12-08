@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { COUNTRIES } from '../data/countries';
+
+const b = import.meta.env.BASE_URL;
+
+const primary = [
+  {
+    name: 'General Product Safety Regulation (EU) 2023/988',
+    use: 'Responsible person (Art. 16), distance-sales information (Art. 19), risk assessment (Art. 9), traceability (Art. 10), accident reporting (Art. 20).',
+    url: 'https://eur-lex.europa.eu/eli/reg/2023/988/oj',
+  },
+  {
+    name: 'Packaging and Packaging Waste Regulation (EU) 2025/40',
+    use: 'Producer register (Art. 44), extended producer responsibility (Art. 45), marketplace verification, labelling timeline.',
+    url: 'https://eur-lex.europa.eu/eli/reg/2025/40/oj',
+  },
+  {
+    name: 'Battery Regulation (EU) 2023/1542',
+    use: 'Producer registration, battery passport from 18 February 2027, labelling and collection obligations.',
+    url: 'https://eur-lex.europa.eu/eli/reg/2023/1542/oj',
+  },
+  {
+    name: 'Regulation (EU) 2019/1020',
+    use: 'Article 4(3) — the tasks a responsible person actually performs on the EU market.',
+    url: 'https://eur-lex.europa.eu/eli/reg/2019/1020/oj',
+  },
+  {
+    name: 'WEEE Directive 2012/19/EU',
+    use: 'Scope of electrical and electronic equipment, producer registration and take-back.',
+    url: 'https://eur-lex.europa.eu/eli/dir/2012/19/oj',
+  },
+  {
+    name: 'Regulation (EU) 2022/2065 (Digital Services Act)',
+    use: 'Section 4 of Chapter III — the traceability obligations the PPWR leans on for marketplaces.',
+    url: 'https://eur-lex.europa.eu/eli/reg/2022/2065/oj',
+  },
+];
+
+const registers = COUNTRIES.map((c) => ({
+  name: c.name,
+  packaging: c.packaging.url,
+  weee: c.weee.url,
+  tier: c.tier,
+}));
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Sources and methodology',
+    description: 'How SellComply compiles and verifies EU compliance data, and which official sources it uses.',
+    dateModified: SITE.lastVerified,
+  },
+];
+---
+<Base
+  title="Sources and methodology — how the compliance data is compiled"
+  description="The regulations, registers and verification process behind the SellComply country data, including what the confidence labels mean and how corrections are handled."
+  path="/methodology/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Methodology</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Sources · checked 8 December 2026</span>
+      <h1>Where the data comes from</h1>
+      <p>
+        Compliance content is only useful if you can check it. Every claim on this site is tied to a regulation,
+        a national register or a marketplace policy, and every page carries the date it was last verified.
+      </p>
+    </div>
+
+    <h2>Primary legal sources</h2>
+    <div class="grid" style="gap:12px">
+      {primary.map((p) => (
+        <div class="obligation">
+          <h4>{p.name}</h4>
+          <p style="margin:0 0 6px">{p.use}</p>
+          <a href={p.url} target="_blank" rel="noopener" style="font-size:.86rem">EUR-Lex ↗</a>
+        </div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:34px">National registers</h2>
+    <p>
+      The registers are the operative source, because the law is implemented nationally and the scheme operators
+      change more often than the law does. Where a register publishes its own guidance, that guidance wins over
+      any summary on this site.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Packaging register</th><th>WEEE register</th><th>Detail</th></tr></thead>
+        <tbody>
+          {registers.map((r) => (
+            <tr>
+              <td><strong>{r.name}</strong></td>
+              <td style="font-size:.85rem">{r.packaging ? <a href={r.packaging} target="_blank" rel="noopener nofollow">official ↗</a> : '—'}</td>
+              <td style="font-size:.85rem">{r.weee ? <a href={r.weee} target="_blank" rel="noopener nofollow">official ↗</a> : '—'}</td>
+              <td>{r.tier === 1 ? <span class="tag tag-ok">verified</span> : <span class="tag">summary</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:34px">What the two labels mean</h2>
+    <div class="grid grid-2">
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">Verified — 12 markets</h3>
+        <p style="font-size:.93rem;margin:0">
+          Germany, France, Italy, Spain, the Netherlands, Belgium, Austria, Poland, Sweden, Ireland, Portugal and
+          Denmark. Each entry was checked against the register itself: the identifier format, the authority, the
+          scheme contract and the declaration window.
+        </p>
+      </div>
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">Summary — 15 markets</h3>
+        <p style="font-size:.93rem;margin:0">
+          The obligation is certain, the operator name is not always. These entries name the competent authority and
+          link to the national register, and the site says so instead of inventing a fee or a portal.
+        </p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:34px">What we do not claim</h2>
+    <ul>
+      <li>We do not provide legal advice, and no page should be read as an opinion on your specific case.</li>
+      <li>We do not quote fees as facts. Where a range appears, it is a planning band collected from scheme price lists.</li>
+      <li>We do not guarantee that a marketplace will accept a submission — the marketplace decides.</li>
+      <li>We do not describe a registration as “compliance”. Registration, scheme contract and declaration are three separate steps, and the site says so on every country page.</li>
+    </ul>
+
+    <h2 style="margin-top:34px">Update process</h2>
+    <ol>
+      <li>Each country entry carries a check date. Entries older than a quarter are re-verified before promotion to “verified”.</li>
+      <li>When a register changes its operator or identifier format, the country page, the playbook PDF and the pack are updated together.</li>
+      <li>The site’s structured data and the pack carry the same date, so a buyer can see whether the file is current.</li>
+    </ol>
+
+    <div class="callout">
+      <p>
+        Found something wrong? Write to <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a> with the country
+        and the register you checked. Corrections are applied to the page and, where relevant, to the pack, and the
+        check date is bumped.
+      </p>
+    </div>
+
+    <p class="disclaimer">
+      SellComply is an independent publisher. It is not affiliated with any register, scheme or marketplace named on
+      this site. Last full review: 8 December 2026.
+    </p>
+  </div>
+</Base>
