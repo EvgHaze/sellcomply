@@ -189,6 +189,27 @@ def playbook_html():
       <dt>Producer</dt><dd>The entity that first places the packaged product on the market of a member state.</dd>
     </dl>
 
+    <h2>Appendix A — Before you submit to a marketplace</h2>
+    <table><thead><tr><th>Check</th><th>Why it fails</th></tr></thead><tbody>
+      <tr><td>The number format matches the destination country</td><td>A French IDU pasted into the German field is rejected by the form</td></tr>
+      <tr><td>The legal entity matches the seller account</td><td>Registrations are entity-bound; a rebrand breaks the lookup</td></tr>
+      <tr><td>The brand on a WEEE registration matches the listing</td><td>WEEE registrations are brand-based in most states</td></tr>
+      <tr><td>A scheme contract exists behind the register entry</td><td>The number passes the form and fails the audit</td></tr>
+      <tr><td>The certificate PDF is saved and named by country and category</td><td>A case can ask for evidence, not just a number</td></tr>
+      <tr><td>The listing carries the four Article 19 elements</td><td>A label on the parcel does not satisfy the listing requirement</td></tr>
+      <tr><td>Warnings are in the language of the destination market</td><td>Article 19(d); English is not accepted in DE, FR, IT, ES</td></tr>
+    </tbody></table>
+
+    <h2>Appendix B — Questions to ask a responsible-person provider</h2>
+    <ol>
+      <li>Do you sign the mandate as the economic operator, or act as an agent for an importer?</li>
+      <li>Which documents do you require before signature, and who keeps the technical file?</li>
+      <li>What is the annual fee per brand, and per additional market?</li>
+      <li>Who answers a market surveillance authority, and in which languages?</li>
+      <li>What happens on termination — for how long do you keep the file?</li>
+      <li>Will you confirm the appointment in writing for a marketplace compliance case?</li>
+    </ol>
+
     <div class="footer-note">This playbook is a research document, not legal advice. Registers, fees and scheme
     operators change; every section names the official source to confirm against. Version 1.0, 8 December 2026.
     © SellComply. Licensed for use inside the purchasing business.</div>""")
