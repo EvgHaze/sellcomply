@@ -1,0 +1,140 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const rows = [
+  ['Germany', 'stiftung ear', 'WEEE-Reg.-Nr. DE + 8 digits', 'Brand-based registration before the first unit is sold'],
+  ['France', 'ecosystem or Ecologic, via ADEME SYDEREP', 'IDU (WEEE scheme)', 'One IDU per scheme, not one for everything'],
+  ['Italy', 'Registro AEE via a consortium', 'Registro AEE number', 'Reported to the CdC RAEE'],
+  ['Spain', 'RII-AEE plus a SCRAP', 'RII-AEE registration', 'Regional registration layer'],
+  ['Netherlands', 'Weee Nederland / Stichting Open', 'WEEE registration number', 'Annual declaration'],
+  ['Belgium', 'Recupel', 'Recupel number', 'Registration with Recupel, not the region'],
+  ['Austria', 'EAK', 'EAK WEEE number', 'One body for packaging, WEEE and batteries'],
+  ['Poland', 'BDO', 'BDO number', 'Same number as packaging'],
+  ['Sweden', 'El-Kretsen or comparable', 'Producer registration', 'Reporting to Naturvårdsverket'],
+  ['Ireland', 'WEEE Ireland or ERP Ireland', 'WEEE registration', 'Annual tonnage declaration'],
+  ['Portugal', 'Amb3E or ERP Portugal', 'WEEE registration', 'Registered with APA as well'],
+  ['Denmark', 'Elretur', 'Elretur number', 'Separate battery scheme'],
+];
+
+const faqs = [
+  {
+    q: 'Does a product without a plug count as WEEE?',
+    a: 'Yes, if it needs electricity to work. A USB-powered lamp, a battery-powered toy with a circuit, or a Bluetooth speaker are all electrical and electronic equipment. The presence of a plug is not the test; the dependence on electric current or electromagnetic fields is.',
+  },
+  {
+    q: 'Do I register the product or the brand?',
+    a: 'The brand. In Germany, France and most other markets the registration is attached to a brand name, and a new brand needs a new or extended registration. This is why sellers who rebrand discover a gap months later.',
+  },
+  {
+    q: 'Is WEEE the same as the battery registration?',
+    a: 'No. They are separate registers and separate schemes in almost every member state. A device with a sealed-in lithium cell triggers both, and in Germany both run through stiftung ear but produce two different numbers.',
+  },
+  {
+    q: 'What has to be printed on the product?',
+    a: 'The crossed-out wheelie bin symbol, and in most markets the producer identification (brand or registration reference). The battery, where present, carries its own marking under the Battery Regulation.',
+  },
+];
+---
+<Base
+  title="WEEE registration by country — the producer guide"
+  description="Who registers, what the identifier looks like and which register to use for electricals in 12 EU markets, plus the mistakes that get listings blocked."
+  path="/guides/weee-registration/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'WEEE registration by country', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>WEEE
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Electricals · 7 min read</span>
+      <h1>WEEE registration, country by country</h1>
+      <p>
+        Every product that needs electric current to do its job is electrical and electronic equipment. The
+        moment you place one on an EU market, a producer responsibility obligation starts — separately from
+        packaging, and separately from batteries.
+      </p>
+    </div>
+
+    <div class="callout">
+      <p>
+        <strong>The test is not “does it have a plug”.</strong> It is whether the product depends on electric
+        currents or electromagnetic fields to work. A USB lamp, a Bluetooth speaker and a battery toy all qualify.
+      </p>
+    </div>
+
+    <h2>The registers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Register / scheme</th><th>Identifier</th><th>Note</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td><strong>{r[0]}</strong></td>
+              <td style="font-size:.88rem">{r[1]}</td>
+              <td style="font-size:.88rem">{r[2]}</td>
+              <td style="font-size:.86rem;color:var(--muted)">{r[3]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What registration actually commits you to</h2>
+    <ol>
+      <li><strong>A take-back obligation.</strong> You finance the collection and recycling of the equipment you put on the market, through a scheme or individually.</li>
+      <li><strong>Reporting.</strong> Units or weight, by category, annually or quarterly depending on the market.</li>
+      <li><strong>Marking.</strong> The crossed-out wheelie bin, and the producer identification the national scheme requires.</li>
+      <li><strong>Records.</strong> Enough evidence to show what you placed on the market and when.</li>
+    </ol>
+
+    <h2>Why sellers get blocked anyway</h2>
+    <p>
+      A valid number is not the same as a valid registration for <em>this</em> brand. The most common rejection
+      pattern is a number that belongs to the previous brand owner — a seller buys a brand, keeps the listing and
+      keeps the old WEEE number, and the marketplace lookup fails.
+    </p>
+    <p>
+      The second pattern is a product that was never classified as EEE. A “textile” with an LED strip, a “furniture”
+      item with a USB port, a “toy” with a motor — all of them are electrical equipment, and none of them will be
+      caught by a packaging-only registration.
+    </p>
+
+    <h2>Batteries are a second obligation</h2>
+    <p>
+      A sealed-in cell is still a battery placed on the market. In Germany both obligations run through stiftung ear
+      but produce two registrations; in France they produce two IDUs. Sellers who register only for WEEE discover the
+      battery gap when the marketplace form asks for a number they do not have.
+    </p>
+
+    <p style="margin-top:22px"><a class="btn btn-primary" href={`${b}checker/`}>Check which registers my product needs →</a></p>
+
+    <h2 style="margin-top:30px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Based on Directive 2012/19/EU and the national implementing rules, checked 8 December 2026. Not legal advice.
+      Confirm the current scheme operator on the national register before paying.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

@@ -14,7 +14,12 @@ interface Props {
 
 const { title, description, path, noindex = false, jsonLd = [] } = Astro.props;
 const canonical = abs(path, SITE.url);
-const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+const branded = `${title} · ${SITE.name}`;
+// Keep the SERP title under ~60 characters; drop the brand suffix rather than truncate the promise.
+const fullTitle = title.includes(SITE.name) ? title : branded.length <= 60 ? branded : title;
+// Keep descriptions under ~158 characters so Google does not rewrite them.
+const metaDescription =
+  description.length > 158 ? `${description.slice(0, 156).replace(/\s+\S*$/, '')}…` : description;
 
 const org = {
   '@context': 'https://schema.org',
@@ -39,7 +44,7 @@ const blocks = [org, site, ...jsonLd];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     <meta name="theme-color" content="#0a1b2a" />
@@ -48,7 +53,7 @@ const blocks = [org, site, ...jsonLd];
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={`${BASE}og.png`} />
     <meta property="og:image:width" content="1200" />
@@ -57,7 +62,7 @@ const blocks = [org, site, ...jsonLd];
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={`${BASE}og.png`} />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={metaDescription} />
     <link rel="alternate" hreflang="en" href={canonical} />
     {blocks.map((b) => (
       <script type="application/ld+json" set:html={JSON.stringify(b)} />
