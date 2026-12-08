@@ -75,7 +75,6 @@ const ruRail = RAILS.find((r) => r.id === 'ru');
           <a class="btn btn-primary" href={cryptoRail.url}>Pay with crypto →</a>
         ) : hasWallet ? (
           <>
-            <p style="font-size:.9rem;margin:0 0 10px">Send <strong>{PRICE.display}</strong> in the equivalent of the asset you use to one of these addresses, then email the transaction hash to <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a>. We send the pack as soon as the transfer confirms.</p>
             <div class="table-wrap">
               <table>
                 <thead><tr><th>Asset</th><th>Send about</th><th>Network</th><th>Address</th></tr></thead>
