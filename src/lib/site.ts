@@ -9,6 +9,8 @@ export const SITE = {
   // Filled in when the payment provider is connected (see /pack/).
   checkoutUrl: '',
   price: '€39',
+  /** Analytics: 'none' | 'ga4' | 'plausible'. */
+  analytics: { provider: 'none' as 'none' | 'ga4' | 'plausible', id: '' },
 } as const;
 
 export const NAV = [

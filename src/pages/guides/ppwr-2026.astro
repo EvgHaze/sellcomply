@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const changes = [
+  {
+    when: '12 August 2026',
+    what: 'The regulation applies',
+    detail:
+      'Regulation (EU) 2025/40 replaces the 1994 packaging directive. Producer registration, EPR obligations and the marketplace duty to verify registration all start here.',
+  },
+  {
+    when: '12 August 2026 onwards',
+    what: 'Marketplaces must verify producers',
+    detail:
+      'Online platforms that let consumers conclude distance contracts with producers have to obtain proof of EPR registration before enabling the offer. In practice: a registration number field per country, and a listing block when it is missing.',
+  },
+  {
+    when: '12 August 2028',
+    what: 'Harmonised labelling',
+    detail:
+      'A single EU sorting label with material information replaces the national label patchwork. Until then, national marks such as Triman and the German sorting marks continue to apply.',
+  },
+  {
+    when: '1 January 2030',
+    what: 'Design and recycled-content requirements',
+    detail:
+      'All packaging must be recyclable by design, meet minimum recycled content thresholds, and respect limits on empty space in e-commerce packaging. The 2030 date is why packaging specifications are being renegotiated now.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does PPWR replace national EPR registers?',
+    a: 'No. It harmonises the obligation and requires a producer register in each member state, but the registers and the collection schemes remain national. You still register with LUCID in Germany and with SYDEREP-issued identifiers in France.',
+  },
+  {
+    q: 'I sell on Amazon. What changes for me?',
+    a: 'Amazon has to verify your registration before allowing the listing, and it now asks per country rather than per account. A seller registered in Germany but not in France can keep the German listing and lose the French one.',
+  },
+  {
+    q: 'Does PPWR apply to packaging I use for shipping only?',
+    a: 'Yes. Transport packaging, e-commerce packaging and service packaging are all in scope, alongside primary packaging. The exemption list is narrow and does not cover ordinary parcels.',
+  },
+  {
+    q: 'What is the penalty for non-compliance?',
+    a: 'Member states set penalties, and the regulation requires them to be effective, proportionate and dissuasive. The faster consequence is commercial: the marketplace blocks the listing before an authority acts.',
+  },
+];
+---
+<Base
+  title="PPWR 2026 — what the packaging regulation changes for sellers"
+  description="The Packaging and Packaging Waste Regulation (EU) 2025/40 applies from 12 August 2026. Here is what changes for sellers: producer registration, marketplace verification, and the 2028 and 2030 deadlines."
+  path="/guides/ppwr-2026/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'PPWR 2026: what changes for sellers', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>PPWR
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Packaging · 7 min read</span>
+      <h1>PPWR: what actually changed for sellers</h1>
+      <p>
+        The Packaging and Packaging Waste Regulation came into force in February 2025 and applies from 12 August
+        2026. Most sellers noticed one thing: the marketplace started asking for a number it had never asked for
+        before.
+      </p>
+    </div>
+
+    <h2>The four dates that matter</h2>
+    <div class="grid" style="gap:12px;margin-bottom:26px">
+      {changes.map((c) => (
+        <div class="obligation">
+          <h4 style="justify-content:space-between"><span>{c.what}</span><span class="tag">{c.when}</span></h4>
+          <p style="margin:0">{c.detail}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>What did not change</h2>
+    <p>
+      The national registers stayed. The collection schemes stayed. The fees stayed national, material-based and
+      volume-driven. PPWR adds a common frame and a common enforcement mechanism; it does not create a single EU
+      packaging register you can sign up to once.
+    </p>
+    <div class="callout">
+      <p>
+        This is the misunderstanding that costs sellers the most time: PPWR is not “one registration for the EU”.
+        It is one obligation, enforced through 27 national registers, each with its own identifier format.
+      </p>
+    </div>
+
+    <h2>What to do this quarter</h2>
+    <ol>
+      <li>List the markets where you ship physically, not the markets where your listing is visible.</li>
+      <li>For each one, confirm the packaging registration exists and matches your legal entity.</li>
+      <li>Check the scheme contract covers the actual materials you use, including tape and filler.</li>
+      <li>Update the label and listing text to the harmonised rules where they already apply.</li>
+      <li>Put 2028 and 2030 in the calendar: labelling and design requirements are the next forced changes.</li>
+    </ol>
+
+    <h2>Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Based on Regulation (EU) 2025/40, checked 8 December 2026. Not legal advice. The Commission is still adopting
+      delegated acts under the regulation; dates for technical requirements can shift.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

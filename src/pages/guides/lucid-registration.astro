@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const steps = [
+  {
+    t: 'Check whether you are the producer',
+    d: 'Under the Verpackungsgesetz the producer is the party that first places the packaged product on the German market. If you ship from outside Germany direct to a German consumer, that is you. A 3PL or an Amazon warehouse is not.',
+  },
+  {
+    t: 'Create a LUCID account',
+    d: 'The register is run by the Zentrale Stelle Verpackungsregister at lucid.verpackungsregister.de. Registration is free and can be completed by a company established outside Germany.',
+  },
+  {
+    t: 'Register every brand and every packaging type',
+    d: 'You register the brand, not each SKU, but you must declare the material types you use: paper, plastic, glass, aluminium, composite. Packing tape and filler count.',
+  },
+  {
+    t: 'Sign with a dual system',
+    d: 'This is the step that costs money and the step sellers skip. A dual system (Der Grüne Punkt, Interseroh+, Reclay, Lizenzero and others) licenses your volumes. Without a contract the LUCID number is a registration without compliance behind it.',
+  },
+  {
+    t: 'File the volume declaration',
+    d: 'Declare the kilogrammes you put on the market, by material. The initial declaration is a forecast; the annual declaration reconciles it.',
+  },
+  {
+    t: 'Enter the number in the marketplace form',
+    d: 'Amazon, eBay and OTTO each have a German EPR field. The format is DE followed by thirteen digits. Keep the registration confirmation PDF: a case can ask for it.',
+  },
+];
+
+const mistakes = [
+  ['Registering only the packaging you ship in', 'Inner packaging, shipping boxes, tape and filler are all packaging placed on the market.'],
+  ['Using the LUCID number as an EU-wide number', 'It is German only. France wants an IDU, Poland a BDO number, Italy a CONAI number.'],
+  ['Forgetting the battery and WEEE registers', 'stiftung ear runs both. A product with a battery needs three registrations in Germany, not one.'],
+  ['Letting the registration lapse after switching entity', 'A new legal entity needs a new registration. Transferring a number between companies is not automatic.'],
+];
+---
+<Base
+  title="LUCID registration for Amazon sellers — the German packaging register, step by step"
+  description="How to register in the German LUCID packaging register as a seller, when a non-EU company can register directly, why the dual-system contract is the step that costs money, and what Amazon validates."
+  path="/guides/lucid-registration/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'LUCID registration for Amazon sellers', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'HowTo', name: 'Register in the German LUCID packaging register', step: steps.map((s) => ({ '@type': 'HowToStep', name: s.t, text: s.d })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>LUCID registration
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Germany · 8 min read</span>
+      <h1>LUCID registration, step by step</h1>
+      <p>
+        Germany is the market where the packaging registration is most enforced and most misunderstood. The
+        registration is free; the compliance is not. Here is the whole sequence, including the part that costs money.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p>
+        <strong>The one-sentence version.</strong> LUCID is a free register that issues a number. That number is
+        worthless until you have signed a contract with a dual system for the volumes you actually put on the
+        German market.
+      </p>
+    </div>
+
+    <h2>The six steps</h2>
+    <div class="steps" style="margin-bottom:26px">
+      {steps.map((s) => (
+        <div class="step"><div><strong>{s.t}</strong><br /><span style="color:var(--muted);font-size:.95rem">{s.d}</span></div></div>
+      ))}
+    </div>
+
+    <h2>What Amazon checks</h2>
+    <p>
+      Amazon.de asks for the LUCID registration number in the compliance section and validates the format before
+      anything else. The number is <strong>DE followed by thirteen digits</strong> — a total of fifteen characters.
+      A number that does not match is rejected in the form without a human looking at it.
+    </p>
+    <p>
+      When the format passes, Amazon may still ask for the registration certificate. The certificate is the PDF
+      issued by the ZSVR, not a screenshot of your dashboard, and it must show the same legal entity as your seller
+      account.
+    </p>
+
+    <h2>Four mistakes that cost money</h2>
+    <div class="grid" style="gap:12px">
+      {mistakes.map(([t, d]) => (
+        <div class="obligation">
+          <h4>{t}</h4>
+          <p style="margin:0">{d}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>What it costs</h2>
+    <p>
+      The register charges nothing. The dual system charges by material and weight, with a minimum annual band that
+      most small sellers land in — budget €60–300 for a modest packaging volume, more if you ship glass or
+      composite materials. Sellers often discover the cost only after they have registered and are ready to list.
+    </p>
+
+    <h2>If you are outside the EU</h2>
+    <p>
+      A non-German company can hold a LUCID registration, but the GPSR requires a separate EU responsible person
+      under Article 16. These are two different roles with two different contracts, and neither substitutes for the
+      other. Sellers who buy one and assume it covers both end up blocked on the other.
+    </p>
+    <p>
+      <a class="btn btn-primary" href={`${b}checker/?c=DE`}>Check the German obligations for your product →</a>
+    </p>
+
+    <p class="disclaimer">
+      Based on the Verpackungsgesetz and the ZSVR register documentation, checked 8 December 2026. Not legal advice.
+      Confirm the current requirements on lucid.verpackungsregister.de before paying.
+    </p>
+  </div>
+</Base>
