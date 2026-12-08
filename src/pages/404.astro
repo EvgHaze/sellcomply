@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const b = import.meta.env.BASE_URL;
+---
+<Base title="Page not found" description="This page does not exist." path="/404/" noindex={true}>
+  <div class="wrap narrow" style="padding:80px 0">
+    <h1>That page moved on</h1>
+    <p class="lede">The link is broken or the page never existed. Two useful places instead:</p>
+    <p><a class="btn btn-primary" href={`${b}checker/`}>Run the compliance check</a> <a class="btn btn-ghost" href={`${b}epr/`}>EPR by country</a></p>
+  </div>
+</Base>

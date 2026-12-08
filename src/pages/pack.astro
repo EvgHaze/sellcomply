@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRICE } from '../lib/payments';
+import { LANGS } from '../data/languages';
+
+const b = import.meta.env.BASE_URL;
+
+const inside = [
+  {
+    n: '01',
+    title: '27-country registration playbook',
+    format: 'PDF · 64 pages',
+    body:
+      'For every member state: the register, the authority, the identifier format, the scheme you sign with, the annual declaration window and the documents the register asks for. Written as a sequence, not a list.',
+  },
+  {
+    n: '02',
+    title: 'EU responsible person mandate',
+    format: 'DOCX + PDF',
+    body:
+      'An editable mandate that references Article 4(3) of Regulation (EU) 2019/1020 and the GPSR duties, with the documentation hand-over clause most templates miss.',
+  },
+  {
+    n: '03',
+    title: 'GPSR risk assessment',
+    format: 'DOCX + PDF',
+    body:
+      'The one-page internal risk analysis required by Article 9, with a worked example for an electronics product and a second for a textile accessory.',
+  },
+  {
+    n: '04',
+    title: 'Label and listing sheets',
+    format: '10 languages · print-ready',
+    body:
+      'The Article 16(3) label and the Article 19 listing block, pre-filled in the ten largest EU markets, in the format the marketplaces accept.',
+  },
+  {
+    n: '05',
+    title: 'Marketplace submission text',
+    format: 'DOCX',
+    body:
+      'The wording for the Amazon compliance case, the eBay EPR form and the OTTO product-safety fields — including what to write when a registration is still pending.',
+  },
+  {
+    n: '06',
+    title: 'Declaration of conformity starter',
+    format: 'DOCX',
+    body:
+      'A DoC skeleton for products under the EMC, LVD, RoHS and RED directives, with the standards list left editable.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is this a registration service?',
+    a: 'No. You still register yourself, or through a scheme, using the playbook. The pack removes the research and the document drafting, not the legal act of registering.',
+  },
+  {
+    q: 'Will this work for my product?',
+    a: 'The playbook and the templates cover consumer products generally, with worked examples for electronics, textiles, toys and food-contact goods. Regulated categories such as cosmetics, medical devices and PPE need sector documentation that is outside the pack.',
+  },
+  {
+    q: 'How is it delivered?',
+    a: 'As a download immediately after payment. Files are PDF, DOCX and XLSX, so you can edit them and keep them in your own compliance folder.',
+  },
+  {
+    q: 'What if it does not help?',
+    a: 'Reply within 14 days and it is refunded. We would rather refund than argue about a €39 document.',
+  },
+  {
+    q: 'Do I need to pay again when the rules change?',
+    a: 'No. The pack is versioned and buyers get the updated files for 12 months after purchase.',
+  },
+];
+---
+<Base
+  title="The EU Compliance Pack — registration playbook, mandate and templates"
+  description="One-time €39 pack for sellers: 27-country EPR registration playbook, EU responsible person mandate, GPSR risk assessment, label sheets in 10 languages and marketplace submission text."
+  path="/pack/"
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: 'SellComply EU Compliance Pack',
+      description: 'Registration playbook, responsible person mandate, risk assessment and label sheets for selling into the EU.',
+      offers: { '@type': 'Offer', price: '39', priceCurrency: 'EUR', availability: 'https://schema.org/InStock' },
+    },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Compliance pack</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">One-time purchase · no subscription</span>
+      <h1>The documents you would otherwise pay a consultant to write</h1>
+      <p>
+        Six files that cover the gap between knowing the rules and passing a marketplace check: the registration
+        sequence for each country, the responsible-person mandate, the risk assessment, the labels and the
+        submission wording.
+      </p>
+    </div>
+
+    <div class="grid" style="grid-template-columns: 1fr 360px;gap:36px;align-items:start" id="buy">
+      <div>
+        <h2>What is inside</h2>
+        <div class="grid" style="gap:12px">
+          {inside.map((i) => (
+            <div class="obligation">
+              <h4 style="justify-content:space-between"><span>{i.n} · {i.title}</span><span class="tag">{i.format}</span></h4>
+              <p style="margin:0">{i.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <h2 style="margin-top:38px">Who it is for</h2>
+        <div class="grid grid-2">
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1rem">Fits you if</h3>
+            <ul style="margin-bottom:0;font-size:.94rem">
+              <li>You are a seller or a small brand, not a legal department.</li>
+              <li>You ship into more than one EU country.</li>
+              <li>You are outside the EU and need the responsible-person structure.</li>
+              <li>You want the documents, not a retainer.</li>
+            </ul>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1rem">Does not fit if</h3>
+            <ul style="margin-bottom:0;font-size:.94rem">
+              <li>You need a notified body or a cosmetic product safety report.</li>
+              <li>You want someone else to file the registrations.</li>
+              <li>You sell medical devices, PPE or food supplements.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h2 style="margin-top:38px">Languages covered by the label sheets</h2>
+        <p class="muted" style="font-size:.92rem">
+          {LANGS.filter((l) => l.warnings).map((l) => l.native).join(' · ')} — plus field labels in all 24 official languages.
+        </p>
+      </div>
+
+      <aside class="price-card" style="position:sticky;top:84px">
+        <span class="tag tag-ok">Instant download</span>
+        <div class="price" style="margin-top:12px">{PRICE.display} <small>one time</small></div>
+        <p style="font-size:.9rem;color:var(--muted);margin:8px 0 16px">VAT included where applicable. Reverse charge for EU businesses with a VAT ID.</p>
+        <a class="btn btn-primary" style="width:100%" href={`${b}pay/`}>Get the pack — {PRICE.display}</a>
+        <a class="btn btn-ghost" style="width:100%;margin-top:8px" href={`${b}pay/`}>Pay with crypto</a>
+        <ul class="check-list" style="margin-top:18px;font-size:.9rem">
+          <li>27 countries</li>
+          <li>6 editable files</li>
+          <li>12 months of updates</li>
+          <li>14-day refund, no questions</li>
+        </ul>
+        <p style="font-size:.78rem;color:var(--muted);margin-bottom:0">
+          Files are for your own business use. Not for resale or redistribution.
+        </p>
+      </aside>
+    </div>
+
+    <section class="section-soft" style="margin:40px -24px 0;padding-left:24px;padding-right:24px">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      SellComply is not a law firm and does not provide legal advice. The pack is a set of templates and research
+      notes, checked on 8 December 2026; you remain responsible for the accuracy of what you file.
+    </p>
+  </div>
+</Base>
+
+<style>
+  @media (max-width: 980px) {
+    .grid[style*='360px'] { grid-template-columns: 1fr !important; }
+    aside.price-card { position: static !important; }
+  }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

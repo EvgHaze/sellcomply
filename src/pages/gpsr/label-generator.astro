@@ -1,0 +1,263 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { LANGS, WARNING_KEYS } from '../../data/languages';
+
+const b = import.meta.env.BASE_URL;
+const data = { langs: LANGS };
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'GPSR label generator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    description:
+      'Generate the manufacturer and EU responsible-person label required by Article 16(3) of the General Product Safety Regulation, in 24 EU languages.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: 'How to label a product for the EU under the GPSR',
+    step: [
+      { '@type': 'HowToStep', name: 'Add the manufacturer block', text: 'Name, registered trade name or trade mark, postal address and email.' },
+      { '@type': 'HowToStep', name: 'Add the EU responsible person', text: 'Required when the manufacturer is established outside the EU.' },
+      { '@type': 'HowToStep', name: 'Add product identification', text: 'Product name, type or model, and batch or serial number.' },
+      { '@type': 'HowToStep', name: 'Translate the warnings', text: 'Warnings must be in a language consumers understand in the destination country.' },
+      { '@type': 'HowToStep', name: 'Place the label', text: 'On the product, its packaging, the parcel or an accompanying document.' },
+    ],
+  },
+];
+---
+<Base
+  title="GPSR label generator — manufacturer and EU responsible person label"
+  description="Free generator for the product label required by Article 16(3) of the EU General Product Safety Regulation. Manufacturer, EU responsible person, product ID and warnings in 24 languages, print-ready."
+  path="/gpsr/label-generator/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}gpsr/`}>GPSR</a><span>/</span>Label generator
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Free tool · prints as A4 / PDF</span>
+      <h1>GPSR label generator</h1>
+      <p>
+        Article 16(3) of the GPSR requires the name, postal address and email of the manufacturer and of the
+        EU responsible person on the product, its packaging, the parcel or an accompanying document. Fill the
+        fields once and get the label in every language you sell in.
+      </p>
+    </div>
+
+    <div class="tool-layout">
+      <div class="card form-card no-print">
+        <h2 class="tool-h2">1. Product</h2>
+        <div class="field">
+          <label for="brand">Brand shown on the label</label>
+          <input id="brand" type="text" placeholder="ACME" autocomplete="organization" />
+        </div>
+        <div class="field">
+          <label for="product-name">Product name</label>
+          <input id="product-name" type="text" placeholder="Wireless earbuds" />
+        </div>
+        <div class="grid grid-2" style="gap:12px">
+          <div class="field">
+            <label for="product-model">Model / type</label>
+            <input id="product-model" type="text" placeholder="X1" />
+          </div>
+          <div class="field">
+            <label for="product-batch">Batch / serial</label>
+            <input id="product-batch" type="text" placeholder="2026-01" />
+          </div>
+        </div>
+
+        <h2 class="tool-h2">2. Manufacturer</h2>
+        <div class="field">
+          <label for="mfr-name">Legal name</label>
+          <input id="mfr-name" type="text" placeholder="ACME Trading Ltd" />
+        </div>
+        <div class="field">
+          <label for="mfr-address">Postal address</label>
+          <textarea id="mfr-address" rows="2" placeholder="12 Mill Road, London E1 6AN, United Kingdom"></textarea>
+        </div>
+        <div class="field">
+          <label for="mfr-email">Email</label>
+          <input id="mfr-email" type="email" placeholder="support@acme.com" />
+        </div>
+
+        <h2 class="tool-h2">3. EU responsible person</h2>
+        <p class="hint" style="margin-top:-6px">Required when the manufacturer is outside the EU (GPSR Art. 16(1)). Leave empty if you are established in the EU.</p>
+        <div class="field">
+          <label for="rp-name">Legal name</label>
+          <input id="rp-name" type="text" placeholder="EU Compliance Services GmbH" />
+        </div>
+        <div class="field">
+          <label for="rp-address">Postal address</label>
+          <textarea id="rp-address" rows="2" placeholder="Hauptstraße 1, 10115 Berlin, Germany"></textarea>
+        </div>
+        <div class="field">
+          <label for="rp-email">Email</label>
+          <input id="rp-email" type="email" placeholder="eu-rep@service.de" />
+        </div>
+
+        <h2 class="tool-h2">4. Warnings</h2>
+        <div class="choice-grid" style="grid-template-columns:1fr 1fr">
+          {WARNING_KEYS.map((w) => (
+            <label class="choice" style="padding:9px 11px">
+              <input type="checkbox" name="warning" value={w.key} />
+              <span style="font-size:.87rem">{w.label}</span>
+            </label>
+          ))}
+        </div>
+        <div class="field" style="margin-top:14px">
+          <label for="custom-warning">Additional warning text (optional)</label>
+          <input id="custom-warning" type="text" placeholder="Keep out of direct sunlight." />
+        </div>
+
+        <h2 class="tool-h2">5. Languages</h2>
+        <p class="hint" style="margin-top:-6px"><span id="lang-count">2</span> selected. Pick the language of each country you sell in.</p>
+        <div class="lang-grid">
+          {LANGS.map((l) => (
+            <label class="lang-choice">
+              <input type="checkbox" name="lang" value={l.code} checked={l.code === 'de' || l.code === 'fr'} />
+              <span>{l.native}</span>
+            </label>
+          ))}
+        </div>
+
+        <div class="field" style="margin-top:18px">
+          <label for="made-in">Country of manufacture (optional)</label>
+          <input id="made-in" type="text" placeholder="China" />
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="preview-head no-print">
+          <h2 class="tool-h2" style="margin:0">Preview — <span id="label-count">2</span> label(s)</h2>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-ghost" id="print-btn" type="button">Print / PDF</button>
+            <button class="btn btn-primary" id="copy-btn" type="button">Copy listing text</button>
+          </div>
+        </div>
+
+        <div id="labels" class="labels"></div>
+
+        <div class="card no-print" style="margin-top:24px">
+          <h3 style="font-size:1rem;margin-bottom:8px">Listing text for the marketplace form</h3>
+          <p class="muted-sm" style="font-size:.88rem;color:var(--muted)">This is the block Amazon, eBay and OTTO expect in the safety-information fields (GPSR Art. 19).</p>
+          <textarea id="listing-out" rows="7" style="font-family:var(--mono);font-size:.82rem"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Where the label has to go</h2>
+      <div class="grid grid-3">
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1rem">On the product, the packaging or the parcel</h3>
+          <p style="font-size:.93rem;margin:0;color:var(--muted)">Any of the three satisfies Article 16(3). For small items, an accompanying document inside the parcel is accepted.</p>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1rem">Not only in the listing</h3>
+          <p style="font-size:.93rem;margin:0;color:var(--muted)">The listing must carry the same information separately under Article 19. A label file alone does not clear the listing.</p>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1rem">Language follows the market</h3>
+          <p style="font-size:.93rem;margin:0;color:var(--muted)">German for Germany and Austria, French for France and Belgium, Dutch for the Netherlands and Belgium, and so on.</p>
+        </div>
+      </div>
+      <p class="disclaimer">
+        Reference translations, not a certified translation service. For regulated categories (toys, cosmetics,
+        medical devices, PPE) the sector-specific labelling rules apply on top of the GPSR and should be checked
+        with the notified body or your responsible person.
+      </p>
+    </section>
+  </div>
+
+  <script type="application/json" id="label-data" set:html={JSON.stringify(data)} />
+  <script>
+    import '../../scripts/labels.js';
+  </script>
+</Base>
+
+<style>
+  .tool-layout {
+    display: grid;
+    grid-template-columns: 430px 1fr;
+    gap: 26px;
+    align-items: start;
+    margin-top: 10px;
+  }
+  @media (max-width: 940px) {
+    .tool-layout { grid-template-columns: 1fr; }
+  }
+  .tool-h2 {
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: var(--muted);
+    margin: 26px 0 12px;
+  }
+  .tool-h2:first-child { margin-top: 0; }
+  .form-card { padding: 24px; }
+  .preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .lang-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .lang-choice {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: .84rem;
+    padding: 5px 7px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .lang-choice:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .lang-choice input { accent-color: var(--accent); }
+
+  :global(.labels) { display: grid; gap: 14px; }
+  :global(.label) {
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    padding: 12px 14px;
+    background: #fff;
+    font-size: 11.5px;
+    line-height: 1.45;
+    break-inside: avoid;
+  }
+  :global(.label-head) {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: 10px;
+  }
+  :global(.label-lang) { color: var(--muted); font-weight: 600; }
+  :global(.label-row) { display: grid; grid-template-columns: 150px 1fr; gap: 8px; margin-bottom: 5px; }
+  :global(.label-key) { color: var(--muted); font-weight: 600; }
+  :global(.label-val) { white-space: pre-line; }
+  :global(.label-warn) { font-weight: 600; }
+  @media print {
+    .tool-layout { display: block; }
+    .labels { gap: 8mm; }
+    .label { border: 1px solid #000; page-break-inside: avoid; }
+  }
+</style>

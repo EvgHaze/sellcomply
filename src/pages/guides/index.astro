@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const b = import.meta.env.BASE_URL;
+const guides = [
+  {
+    slug: 'amazon-epr-requirements',
+    title: 'Amazon EPR requirements by country',
+    desc: 'What Amazon actually asks for in each EU marketplace, where the form lives, and what happens when the number format is wrong.',
+    tag: 'Marketplaces',
+    min: 9,
+  },
+  {
+    slug: 'eu-compliance-cost',
+    title: 'What EU compliance actually costs a small seller',
+    desc: 'Registration fees, scheme contributions, the responsible person and the documents — with ranges instead of sales copy.',
+    tag: 'Budget',
+    min: 7,
+  },
+  {
+    slug: 'gpsr-checklist',
+    title: 'The GPSR checklist for non-EU sellers',
+    desc: 'Eleven items to close before the first parcel leaves, in the order a market surveillance authority would ask for them.',
+    tag: 'GPSR',
+    min: 6,
+  },
+];
+---
+<Base title="Guides for selling into the EU" description="Practical guides on GPSR, EPR, marketplaces and the real cost of EU product compliance for cross-border sellers." path="/guides/">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Guides</nav>
+    <div class="page-head">
+      <h1>Guides</h1>
+      <p>Short, specific, and written for someone who has to ship this week — not for a legal team.</p>
+    </div>
+    <div class="grid" style="gap:14px;margin-bottom:40px">
+      {guides.map((g) => (
+        <a class="card card-link" href={`${b}guides/${g.slug}/`}>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+            <span class="tag">{g.tag}</span>
+            <span style="font-size:.8rem;color:var(--muted)">{g.min} min read</span>
+          </div>
+          <h2 style="font-size:1.25rem;margin-bottom:6px">{g.title}</h2>
+          <p style="margin:0;color:var(--muted);font-size:.95rem">{g.desc}</p>
+          <span class="go">Read →</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

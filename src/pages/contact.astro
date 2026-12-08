@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+
+const b = import.meta.env.BASE_URL;
+---
+<Base title="Contact" description="Contact SellComply about EU compliance for cross-border sellers, corrections to country data, or the compliance pack." path="/contact/">
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Contact</nav>
+    <div class="page-head">
+      <h1>Contact</h1>
+      <p>One inbox, read by the person who maintains the country data.</p>
+    </div>
+    <div class="card">
+      <h3>Email</h3>
+      <p><a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a></p>
+      <p style="color:var(--muted);font-size:.94rem;margin-bottom:0">
+        For corrections, include the country and the register you checked — it gets fixed the same week it is
+        verified. For purchase problems, include the email used at checkout.
+      </p>
+    </div>
+    <h2 style="margin-top:32px">Before you write</h2>
+    <ul>
+      <li>The <a href={`${b}checker/`}>checker</a> answers most “do I need X” questions in two minutes.</li>
+      <li>The <a href={`${b}epr/`}>country pages</a> list the registers and identifier formats.</li>
+      <li>Specific legal questions need a lawyer in the relevant member state — we will say so rather than guess.</li>
+    </ul>
+  </div>
+</Base>

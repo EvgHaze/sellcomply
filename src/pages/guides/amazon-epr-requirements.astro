@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const rows = [
+  { country: 'Germany', cat: 'Packaging', field: 'LUCID registration number', format: 'DE + 13 digits', where: 'Seller Central → Compliance → EPR' },
+  { country: 'Germany', cat: 'Electricals', field: 'WEEE registration number', format: 'DE + 8 digits', where: 'Seller Central → Compliance → EPR' },
+  { country: 'France', cat: 'Packaging / electricals / batteries / textiles', field: 'IDU (UIN)', format: 'Alphanumeric, issued via SYDEREP', where: 'Seller Central → Compliance → EPR' },
+  { country: 'Spain', cat: 'Packaging', field: 'Producer registration number', format: 'Regional register format', where: 'Seller Central → Compliance → EPR' },
+  { country: 'Italy', cat: 'Packaging', field: 'CONAI number', format: 'Numeric', where: 'Seller Central → Compliance → EPR' },
+  { country: 'Netherlands', cat: 'Packaging', field: 'Afvalfonds registration', format: 'Account number', where: 'Seller Central → Compliance → EPR' },
+  { country: 'Poland', cat: 'Packaging / electricals / batteries', field: 'BDO number', format: '14 digits', where: 'Seller Central → Compliance → EPR' },
+  { country: 'Sweden', cat: 'Packaging', field: 'Producer registration', format: 'Scheme-issued', where: 'Seller Central → Compliance → EPR' },
+];
+---
+<Base
+  title="Amazon EPR requirements by country (2026)"
+  description="What Amazon asks for in each EU marketplace, the number format it validates, the three reasons submissions get rejected, and what to do while a registration is pending."
+  path="/guides/amazon-epr-requirements/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'Amazon EPR requirements by country', datePublished: '2026-12-08', dateModified: SITE.lastVerified, author: { '@type': 'Organization', name: SITE.name } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: SITE.url + '/guides/' },
+      { '@type': 'ListItem', position: 3, name: 'Amazon EPR requirements', item: SITE.url + '/guides/amazon-epr-requirements/' },
+    ] },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>Amazon EPR
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Marketplaces · 9 min read</span>
+      <h1>Amazon EPR requirements by country</h1>
+      <p>
+        Amazon does not enforce the regulation — it enforces a form. Understanding what the form accepts is the
+        difference between a listing that survives the catalogue check and one that does not.
+      </p>
+    </div>
+
+    <div class="toc">
+      <p>Contents</p>
+      <ul>
+        <li><a href="#what">What Amazon actually asks</a></li>
+        <li><a href="#table">Numbers by country</a></li>
+        <li><a href="#reject">Why submissions get rejected</a></li>
+        <li><a href="#pending">When the registration is pending</a></li>
+        <li><a href="#checklist">Pre-submission checklist</a></li>
+      </ul>
+    </div>
+
+    <h2 id="what">What Amazon actually asks</h2>
+    <p>
+      Amazon collects extended producer responsibility identifiers through Seller Central under the compliance
+      section, one field per country and category. The fields were introduced market by market between 2022 and
+      2026, and they mirror what the national law requires rather than a single EU rule.
+    </p>
+    <p>
+      Three things follow from that, and sellers trip over all three:
+    </p>
+    <ul>
+      <li><strong>The number is per country and per category.</strong> A German packaging number does nothing for France, and a French packaging number does nothing for French electricals.</li>
+      <li><strong>Amazon validates the format before it validates the registration.</strong> A number with the wrong prefix or length is rejected in the form, without anyone checking whether the registration behind it is real.</li>
+      <li><strong>Amazon will ask for proof.</strong> Registration certificates, scheme contracts and screenshots are requested by case, usually when the number format passes but the register lookup fails.</li>
+    </ul>
+    <div class="callout warn">
+      <p>
+        Since 12 August 2026 the PPWR requires marketplaces to obtain this information before allowing a listing,
+        which turns a missing number into a listing-level block rather than a fine that arrives later.
+      </p>
+    </div>
+
+    <h2 id="table">Numbers by country</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Category</th><th>What the form expects</th><th>Format</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td><strong>{r.country}</strong></td>
+              <td style="font-size:.88rem">{r.cat}</td>
+              <td style="font-size:.88rem">{r.field}</td>
+              <td style="font-size:.88rem;white-space:nowrap">{r.format}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="disclaimer" style="border:0;padding-top:6px">
+      Amazon changes field names and placement regularly. The register in the second column is what matters; the
+      form location is a convenience.
+    </p>
+
+    <h2 id="reject">Why submissions get rejected</h2>
+    <h3>1. The number belongs to another entity</h3>
+    <p>
+      Registrations are tied to a legal entity and, for WEEE, to a brand. Sellers who change their company name,
+      restructure, or sell a brand often submit a number that is still valid — for the previous entity. The
+      register lookup fails and the case comes back without much explanation.
+    </p>
+    <h3>2. Packaging registered, volumes never licensed</h3>
+    <p>
+      In Germany this is the classic: a valid LUCID number with no dual-system contract behind it. The number
+      passes the form, the certificate is issued, and the obligation is still unfulfilled. Amazon is not the
+      authority that will catch it; the ZSVR is, and it can.
+    </p>
+    <h3>3. The scheme covers the wrong material or category</h3>
+    <p>
+      A packaging registration for household packaging does not cover industrial or transport packaging. In
+      France, the IDU is per scheme, so a packaging IDU does not stand in for the textile one. In Italy, the CONAI
+      registration must match the consortium for the materials you actually use.
+    </p>
+
+    <h2 id="pending">When the registration is pending</h2>
+    <p>
+      Registration takes days in some countries and up to twelve weeks in others — the PPWR itself sets a maximum
+      of twelve weeks for a registration decision. Sellers ask what to do while waiting. What works in practice:
+    </p>
+    <ul>
+      <li>Open the case before the listing is blocked, attach the registration application, and ask for a temporary exemption window. Amazon grants these case by case, not by policy.</li>
+      <li>Keep selling in markets where you are registered, and restrict the others at the listing level rather than fighting a suspension later.</li>
+      <li>Do not submit a placeholder number. A fake number is worse than a missing one: it converts an administrative issue into a misrepresentation case.</li>
+    </ul>
+
+    <h2 id="checklist">Pre-submission checklist</h2>
+    <div class="card">
+      <ul class="check-list">
+        <li>The number is in the format of the destination country, not the country you registered in first.</li>
+        <li>The legal entity on the registration matches the legal entity on the Amazon account.</li>
+        <li>For WEEE, the brand on the registration matches the brand on the listing.</li>
+        <li>For Germany, a dual-system contract exists alongside the LUCID number.</li>
+        <li>For France, you have one IDU per scheme, not one IDU for everything.</li>
+        <li>A PDF of each certificate is saved and named by country and category.</li>
+        <li>The same set is ready for eBay, Etsy and OTTO, which validate separately.</li>
+      </ul>
+    </div>
+
+    <p style="margin-top:24px">
+      The <a href={`${b}checker/`}>free checker</a> produces this list for your product and markets, with the
+      register to use in each one. If you want the per-country walkthrough and the certificate checklist as a
+      file, that is in the <a href={`${b}pack/`}>compliance pack</a>.
+    </p>
+
+    <p class="disclaimer">
+      Written for sellers, not lawyers. Registers and marketplace forms change; confirm the current requirement in
+      the register linked from the country page before submitting.
+    </p>
+  </div>
+</Base>

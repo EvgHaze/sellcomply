@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const roles = [
+  {
+    role: 'Manufacturer',
+    duty:
+      'Carry out an internal risk analysis (Art. 9), produce the technical documentation, ensure traceability for 10 years (Art. 10), put the identification details on the product (Art. 16(3)) and report accidents through the Safety Business Gateway (Art. 20).',
+  },
+  {
+    role: 'Importer',
+    duty:
+      'Check that the manufacturer has done the above before placing the product on the market, add your own name and address to the product, and keep the documentation (Art. 11). An importer established in the EU is usually the natural candidate for the responsible-person role.',
+  },
+  {
+    role: 'Distributor / reseller',
+    duty:
+      'Act with due care, do not make a product available if you know it is unsafe, and pass on traceability information. A reseller who puts its own brand on the product becomes the manufacturer (Art. 13).',
+  },
+  {
+    role: 'Fulfilment service provider',
+    duty:
+      'If no manufacturer, importer or authorised representative is established in the EU, the fulfilment service provider handling the product becomes the responsible person for Article 16 purposes (Art. 3(13)(d)). This is why some 3PLs refuse non-EU sellers without a responsible person.',
+  },
+  {
+    role: 'Marketplace',
+    duty:
+      'Designate a single point of contact for authorities and consumers, and act on unsafe products. Marketplaces are not the responsible person for your product, but they enforce the rules on their own platform (Art. 22).',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does the GPSR apply to products that are already CE marked?',
+    a: 'Yes. The GPSR is a general safety net: it applies in addition to sector rules such as the Toy Safety Directive or the Low Voltage Directive. A CE mark does not remove the Article 16 and Article 19 duties.',
+  },
+  {
+    q: 'Does it apply to second-hand and refurbished goods?',
+    a: 'The regulation covers products placed on the market, including used and refurbished consumer products, though some provisions are adapted. Reselling a used item occasionally is different from running a refurbished-goods business.',
+  },
+  {
+    q: 'What happens if I ignore it?',
+    a: 'Enforcement is national, so penalties differ, but the practical consequence arrives first: the marketplace suspends the listing, and a product-safety notification can follow. Several member states can order a recall and fine the economic operator.',
+  },
+  {
+    q: 'Is an EU authorised representative the same as the responsible person?',
+    a: 'Not necessarily. An authorised representative appointed under a product directive can act as the responsible person if the appointment covers the GPSR tasks, but a generic "EU responsible person" service is what most sellers need. The mandate should say so explicitly.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: 'GPSR for sellers: the four things every EU listing must show',
+    about: 'General Product Safety Regulation (EU) 2023/988',
+    dateModified: SITE.lastVerified,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+<Base
+  title="GPSR for sellers — what every EU listing must show"
+  description="The General Product Safety Regulation applies to every consumer product sold in the EU since 13 December 2024. Here is what Article 16 and Article 19 require, who the responsible person can be, and what marketplaces check."
+  path="/gpsr/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>GPSR</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Regulation (EU) 2023/988 · applicable since 13 December 2024</span>
+      <h1>GPSR: what every EU listing must show</h1>
+      <p>
+        The General Product Safety Regulation replaced the 2001 directive and turned product safety into a
+        listing-level requirement. It is the reason sellers outside the EU suddenly needed an address in
+        Europe — and the reason a missing warning line can take a product down.
+      </p>
+    </div>
+
+    <div class="toc">
+      <p>On this page</p>
+      <ul>
+        <li><a href="#scope">Who and what it covers</a></li>
+        <li><a href="#article19">The four elements (Art. 19)</a></li>
+        <li><a href="#article16">The EU responsible person (Art. 16)</a></li>
+        <li><a href="#duties">Duties by role</a></li>
+        <li><a href="#checklist">Working checklist</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+    </div>
+
+    <section id="scope" style="padding-top:0">
+      <h2>Who and what it covers</h2>
+      <p>
+        Every consumer product placed on the EU market, new or used, online or offline. Food, feed, medicinal
+        products, living plants and animals, and a short list of other categories are carved out because they
+        have their own regimes. If you sell a physical thing to a consumer in the EU, the GPSR is the floor
+        under every other rule that applies to it.
+      </p>
+      <div class="callout">
+        <p>
+          The regulation does not care where you are established. It cares where the product is placed on the
+          market — which, for distance sales, is the member state of the consumer.
+        </p>
+      </div>
+    </section>
+
+    <section id="article19" style="padding-top:0">
+      <h2>The four elements every online offer must show</h2>
+      <p>Article 19 lists them explicitly for distance sales. They must be clear and visible in the offer itself:</p>
+      <div class="grid grid-2">
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1.02rem">1. The manufacturer</h3>
+          <p style="margin:0;font-size:.94rem">Name, registered trade name or registered trade mark, plus a postal address and an email or other electronic address where they can be contacted.</p>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1.02rem">2. The EU responsible person</h3>
+          <p style="margin:0;font-size:.94rem">Name, postal address and electronic address — required when the manufacturer is not established in the EU.</p>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1.02rem">3. Product identification</h3>
+          <p style="margin:0;font-size:.94rem">A picture of the product, its type, and any other identifier such as model, batch or serial number.</p>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3 style="font-size:1.02rem">4. Warnings and safety information</h3>
+          <p style="margin:0;font-size:.94rem">Any warning or safety information that must accompany the product, in a language consumers understand in the destination country.</p>
+        </div>
+      </div>
+      <p style="margin-top:20px">
+        The label on the product is a separate requirement under Article 16(3). Both must exist: the label on the
+        parcel and the block in the listing.
+      </p>
+      <p><a class="btn btn-primary" href={`${b}gpsr/label-generator/`}>Generate the label and listing text →</a></p>
+    </section>
+
+    <section id="article16" style="padding-top:0">
+      <h2>The EU responsible person</h2>
+      <p>
+        Article 16(1) is the provision that reshaped cross-border selling: a product cannot be placed on the
+        market unless an economic operator established in the Union is responsible for it. The role can be held
+        by:
+      </p>
+      <ul>
+        <li>the manufacturer, if it is established in the EU;</li>
+        <li>an importer established in the EU;</li>
+        <li>an authorised representative appointed in writing by the manufacturer;</li>
+        <li>a fulfilment service provider established in the EU, where none of the above exists.</li>
+      </ul>
+      <p>
+        The responsible person is not a mailbox. Under Article 4(3) of Regulation (EU) 2019/1020 it has to
+        verify that the technical documentation exists, cooperate with market surveillance authorities on
+        request, and provide them with the information and documentation needed to demonstrate conformity.
+      </p>
+      <p><a href={`${b}gpsr/responsible-person/`}>How to appoint one, what it costs and what the mandate must say →</a></p>
+    </section>
+
+    <section id="duties" style="padding-top:0">
+      <h2>Duties by role</h2>
+      <div class="grid" style="gap:12px">
+        {roles.map((r) => (
+          <div class="obligation">
+            <h4>{r.role}</h4>
+            <p style="margin:0">{r.duty}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="checklist" style="padding-top:0">
+      <h2>Working checklist</h2>
+      <div class="card">
+        <ul class="check-list">
+          <li>EU responsible person appointed and named in writing</li>
+          <li>Manufacturer and responsible-person blocks on the product, packaging or parcel</li>
+          <li>The same four elements in every marketplace listing</li>
+          <li>Risk assessment per product, dated and filed</li>
+          <li>Technical documentation kept for ten years</li>
+          <li>Warnings translated into the language of each destination country</li>
+          <li>Traceability: who supplied you, and to which business customers you supplied</li>
+          <li>Safety Business Gateway account for accident notifications</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="section-soft" style="margin:0 -24px;padding-left:24px;padding-right:24px">
+      <div class="wrap narrow">
+        <h2>Questions</h2>
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <p class="disclaimer">
+      Summary of Regulation (EU) 2023/988, checked against the Official Journal text on 8 December 2026. Not
+      legal advice. Sector-specific rules (toys, cosmetics, medical devices, PPE, machinery) add obligations on
+      top of the GPSR.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+
+const b = import.meta.env.BASE_URL;
+---
+<Base title="Terms" description="Terms of use for SellComply tools and the compliance pack." path="/terms/" noindex={true}>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Terms</nav>
+    <div class="page-head"><h1>Terms</h1></div>
+
+    <h2>Information, not advice</h2>
+    <p>
+      SellComply publishes research and templates about EU product compliance. It is not a law firm and the
+      content is not legal advice. You remain responsible for what you file, register or declare.
+    </p>
+
+    <h2>Accuracy</h2>
+    <p>
+      Country data carries the date it was checked. Registers, fees and scheme operators change without notice.
+      Always confirm against the official register linked on the page before paying.
+    </p>
+
+    <h2>Licence for the pack</h2>
+    <p>
+      The compliance pack is licensed for use inside the purchasing business. Redistribution, resale or
+      publication of the files, in whole or in part, is not permitted.
+    </p>
+
+    <h2>Refunds</h2>
+    <p>
+      Digital content supplied immediately is excluded from the 14-day withdrawal right. In practice, write within
+      14 days and it is refunded.
+    </p>
+
+    <h2>Liability</h2>
+    <p>
+      To the extent permitted by law, SellComply is not liable for losses arising from reliance on the content,
+      including blocked listings, fines or registration costs.
+    </p>
+
+    <p class="disclaimer">Last updated 8 December 2026.</p>
+  </div>
+</Base>

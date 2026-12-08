@@ -1,0 +1,114 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const items = [
+  ['State registration fee', '€0–120 per country', 'Most registers (LUCID, BDO, EAK) do not charge for the registration itself. A few charge a cost-based fee, capped by law.'],
+  ['Packaging scheme contribution', '€50–600 per country per year', 'Based on kilogrammes, material and, increasingly, recyclability. Small sellers usually land at the minimum band.'],
+  ['WEEE registration and scheme', '€100–800 per country per year', 'Depends on device category and unit volumes. Registering a brand is a one-off cost; the scheme is annual.'],
+  ['Battery scheme', '€40–400 per country per year', 'Weight-based. Button cells and sealed-in batteries still count.'],
+  ['Textile scheme (where live)', '€50–500 per country per year', 'France prices by units placed on the market and fibre mix.'],
+  ['EU responsible person', '€200–600 per year', 'A specialist mandate. An existing EU importer can hold the role at no extra cost.'],
+  ['Labels and translations', '€0–150 per language', 'Free with the generator on this site for the standard blocks; certified translation costs more.'],
+  ['Consultant or agent', '€500–3,000 one-off', 'Buys speed, not exemption. The registrations still have to be filed.'],
+];
+
+const scenarios = [
+  { name: 'UK seller, 1 product, Germany only', lines: 'LUCID + dual system, WEEE, EU RP, labels', low: 350, high: 1100 },
+  { name: 'UK seller, 4 markets (DE, FR, IT, ES)', lines: 'Packaging in 4, WEEE in 2, batteries in 4, RP', low: 900, high: 3200 },
+  { name: 'US brand, EU-wide, apparel', lines: 'Packaging in 10, textile EPR in FR/NL/ES, RP', low: 1500, high: 5200 },
+];
+---
+<Base
+  title="What EU compliance actually costs a small seller"
+  description="A line-by-line budget for GPSR and EPR compliance in 2026: registration fees, scheme contributions, the EU responsible person, labels and consultants, with ranges instead of sales copy."
+  path="/guides/eu-compliance-cost/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'What EU compliance actually costs a small seller', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>Cost
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Budget · 7 min read</span>
+      <h1>What EU compliance actually costs a small seller</h1>
+      <p>
+        Not the headline “free registration” version, and not the consultant’s quote either. Here is the full
+        stack, item by item, with the ranges sellers reported in 2026.
+      </p>
+    </div>
+
+    <div class="callout">
+      <p>
+        Order matters more than budget. Sellers who register for packaging before appointing a responsible person
+        usually pay twice, because the marketplace rejects the listing and the registration has to be redone under
+        the right entity.
+      </p>
+    </div>
+
+    <h2>The line items</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Typical cost</th><th>What drives it</th></tr></thead>
+        <tbody>
+          {items.map(([a, c, d]) => (
+            <tr>
+              <td><strong>{a}</strong></td>
+              <td style="white-space:nowrap">{c}</td>
+              <td style="font-size:.9rem">{d}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:34px">Three realistic scenarios</h2>
+    <div class="grid" style="gap:12px">
+      {scenarios.map((s) => (
+        <div class="obligation">
+          <h4 style="justify-content:space-between"><span>{s.name}</span><span class="tag">€{s.low}–{s.high} first year</span></h4>
+          <p style="margin:0;font-size:.92rem;color:var(--muted)">{s.lines}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:34px">What you are really buying</h2>
+    <p>
+      Almost none of this is a fee for permission. The state registers cost nothing or close to it; the money goes
+      to collection schemes that finance recycling, and to the representative who answers an authority’s email in
+      an official language. The compliance work itself — knowing which register, in which order, with which
+      documents — is the part that consultants charge for.
+    </p>
+    <p>
+      That is the part the <a href={`${b}checker/`}>free check</a> does, and the part the
+      <a href={`${b}pack/`}>€39 pack</a> documents. If your budget is tight, spend it on the registrations and use
+      templates for the paperwork.
+    </p>
+
+    <h2 style="margin-top:34px">Where sellers overspend</h2>
+    <ul>
+      <li><strong>Paying for a “full EU package” that covers countries they do not sell to.</strong> Register per market, not per continent.</li>
+      <li><strong>Buying translations when the marketplace only needs the four GPSR elements.</strong> Product manuals are a different requirement from the listing block.</li>
+      <li><strong>Re-registering after a legal-entity change instead of transferring.</strong> Some registers allow a transfer; ask before paying twice.</li>
+      <li><strong>Using a consultant for the annual declaration.</strong> Once the registration exists, the declaration is a form and a volume estimate.</li>
+    </ul>
+
+    <h2 style="margin-top:34px">The minimum viable compliance spend</h2>
+    <p>
+      For a first product in a first market, the floor is roughly: one packaging scheme contribution, one
+      responsible-person mandate if you are outside the EU, and the label. That is €250–500 in year one for most
+      small sellers — with the caveat that a battery or electrical product adds a second and third scheme
+      immediately.
+    </p>
+
+    <p class="disclaimer">
+      Ranges collected from scheme price lists and seller reports in 2026. Fees are set nationally, change annually
+      and depend on volume. Treat them as a planning band, not a quote.
+    </p>
+  </div>
+</Base>

@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const items = [
+  {
+    n: '01',
+    t: 'An EU-established responsible person, in writing',
+    d: 'Article 16(1). A signed mandate naming the products, the delegated tasks and the documentation hand-over. Without it nothing else counts.',
+  },
+  {
+    n: '02',
+    t: 'The responsible person named on the product or its packaging',
+    d: 'Article 16(3). Name, postal address and email. An accompanying document inside the parcel is acceptable for small items.',
+  },
+  {
+    n: '03',
+    t: 'The four listing elements, in the offer itself',
+    d: 'Article 19. Manufacturer, responsible person, product identification with a picture, and warnings in the destination language.',
+  },
+  {
+    n: '04',
+    t: 'A risk assessment per product, dated',
+    d: 'Article 9. One page is enough if it identifies the hazards, the population at risk and the mitigation. Keep it with the technical file.',
+  },
+  {
+    n: '05',
+    t: 'Technical documentation, kept for ten years',
+    d: 'Article 10. Drawings, standards applied, test reports, the declaration of conformity where one exists.',
+  },
+  {
+    n: '06',
+    t: 'Traceability of suppliers and business customers',
+    d: 'Article 10 and 11. Who made it, who supplied it, which business customers received it.',
+  },
+  {
+    n: '07',
+    t: 'Warnings translated, not machine-mangled',
+    d: 'Article 19(d). The language of each destination market. A warning that nobody can read is not a warning.',
+  },
+  {
+    n: '08',
+    t: 'A Safety Business Gateway account',
+    d: 'Article 20. Accidents have to be notified without undue delay; the gateway is where that happens.',
+  },
+  {
+    n: '09',
+    t: 'A recall procedure, even a one-page one',
+    d: 'Article 14. Who calls the customers, what the message says, how the stock is recovered.',
+  },
+  {
+    n: '10',
+    t: 'EPR registrations for the markets you ship to',
+    d: 'Packaging always; electricals, batteries and textiles where they apply. These are separate from the GPSR and block listings separately.',
+  },
+  {
+    n: '11',
+    t: 'A review date in your calendar',
+    d: 'The rules moved four times in 2026. A product that was compliant in January is not automatically compliant in December.',
+  },
+];
+---
+<Base
+  title="The GPSR checklist for non-EU sellers"
+  description="Eleven items to close before the first parcel leaves: responsible person, label, listing elements, risk assessment, traceability and the documents a market surveillance authority will ask for."
+  path="/guides/gpsr-checklist/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'The GPSR checklist for non-EU sellers', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'HowTo', name: 'GPSR checklist', step: items.map((i) => ({ '@type': 'HowToStep', name: i.t, text: i.d })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>GPSR checklist
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">GPSR · 6 min read</span>
+      <h1>The GPSR checklist for non-EU sellers</h1>
+      <p>
+        Eleven items, in the order a market surveillance authority would ask for them. If you can produce all
+        eleven in an afternoon, you are ahead of most of the category.
+      </p>
+    </div>
+
+    <div style="margin:26px 0">
+      {items.map((i) => (
+        <div class="obligation">
+          <h4><span class="tag">{i.n}</span> {i.t}</h4>
+          <p style="margin:0">{i.d}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>The three that get missed</h2>
+    <p>
+      <strong>The mandate without documentation.</strong> Sellers buy a responsible-person service, receive a
+      certificate, and never send the technical file. The service has nothing to show an authority and the role is
+      not actually performed.
+    </p>
+    <p>
+      <strong>The label without the listing block.</strong> Article 16(3) and Article 19 are separate. A printed
+      label does not satisfy the listing requirement, and a listing block does not satisfy the label requirement.
+    </p>
+    <p>
+      <strong>The risk assessment as a blank template.</strong> Article 9 asks for an actual analysis of the
+      product’s hazards, not a form with the fields filled in generically. Two honest paragraphs about small parts,
+      battery ingestion and heat are worth more than five pages of boilerplate.
+    </p>
+
+    <div class="callout">
+      <p>
+        The label generator on this site produces items 2, 3 and 7 for free, in 24 languages.
+        <a href={`${b}gpsr/label-generator/`}>Open it →</a>
+      </p>
+    </div>
+
+    <p class="disclaimer">
+      Summary of Regulation (EU) 2023/988. Not legal advice. Sector rules (toys, cosmetics, medical devices, PPE)
+      add their own documentation on top of this list.
+    </p>
+  </div>
+</Base>

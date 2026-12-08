@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+
+const b = import.meta.env.BASE_URL;
+---
+<Base title="Privacy" description="What SellComply stores, what it does not, and how the checker data is handled." path="/privacy/" noindex={true}>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Privacy</nav>
+    <div class="page-head"><h1>Privacy</h1></div>
+    <p>Short version: the checker and label generator run in your browser. What you type into them is not sent to a server.</p>
+
+    <h2>Data the tools process</h2>
+    <p>
+      The compliance check and the label generator are client-side JavaScript. Product names, addresses, emails
+      and the countries you select stay in your browser tab. They are not logged, not stored and not transmitted.
+      The label page does not call any external service.
+    </p>
+
+    <h2>What we do collect</h2>
+    <ul>
+      <li>Anonymous page analytics (page views, referrer, country) if analytics is enabled at the domain level.</li>
+      <li>The email you use at checkout, held by the payment provider, to deliver the pack and to send updates.</li>
+      <li>Email you send to the contact address.</li>
+    </ul>
+
+    <h2>Payments</h2>
+    <p>
+      Card and crypto payments are processed by the provider named at checkout. We never see or store card
+      numbers. Crypto transfers are public on the relevant chain.
+    </p>
+
+    <h2>Your rights</h2>
+    <p>Write to <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a> to access, correct or delete the personal data we hold about you.</p>
+
+    <p class="disclaimer">Last updated 8 December 2026.</p>
+  </div>
+</Base>

@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const options = [
+  {
+    who: 'Your EU importer',
+    cost: 'Already paid for',
+    pro: 'The importer is already an economic operator in the chain and holds the customs documentation.',
+    con: 'Only works if you actually sell through an EU importer who takes title. A 3PL or a marketplace warehouse is not an importer.',
+  },
+  {
+    who: 'An authorised representative',
+    cost: '€200–600 / year',
+    pro: 'A specialist firm signs a written mandate, holds your technical file and answers authorities.',
+    con: 'You must give them a complete technical file. A mandate without documentation is a name on a form.',
+  },
+  {
+    who: 'A fulfilment service provider',
+    cost: 'Included in fulfilment fees',
+    pro: 'Some EU 3PLs accept the role for sellers storing stock with them.',
+    con: 'Many refuse, and the role only exists if no manufacturer, importer or representative is established in the EU.',
+  },
+  {
+    who: 'Your own EU entity',
+    cost: 'Company formation',
+    pro: 'Full control, and it also solves EPR registration in several countries.',
+    con: 'Slow and expensive if you only need the role for compliance.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Can I be my own responsible person?',
+    a: 'Only if you are established in the EU. A non-EU company cannot be its own responsible person, even with an EU branch office in some interpretations — the entity must be established in the Union.',
+  },
+  {
+    q: 'Does the responsible person have to be named on the product?',
+    a: 'Article 16(3) requires the name, registered trade name or trade mark, postal address and electronic address of the responsible person on the product, its packaging, the parcel or an accompanying document.',
+  },
+  {
+    q: 'Is a "compliance service" from a marketplace provider enough?',
+    a: 'Only if the provider actually accepts the legal role and can produce the mandate and the technical documentation on request. A document-checking service that does not sign a mandate is not a responsible person.',
+  },
+  {
+    q: 'What does the mandate need to contain?',
+    a: 'The identity of both parties, the products covered (by brand and category), the tasks delegated under Article 4(3) of Regulation (EU) 2019/1020, the obligation to keep the technical file, the right to terminate, and the language of the appointment. Authorities ask for it in writing.',
+  },
+];
+---
+<Base
+  title="EU responsible person under the GPSR — who can be one and what it costs"
+  description="A non-EU seller cannot place a product on the EU market without an EU-established responsible person. Here are the four options, what the role actually involves, and what the mandate must say."
+  path="/gpsr/responsible-person/"
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EU responsible person under the GPSR', dateModified: SITE.lastVerified },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}gpsr/`}>GPSR</a><span>/</span>Responsible person
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">GPSR Article 16</span>
+      <h1>The EU responsible person, explained without the sales pitch</h1>
+      <p>
+        It is the single requirement that stops most non-EU sellers before any registration matters. It is also
+        the one most often bought badly — a name and an address on a certificate, with nothing behind it.
+      </p>
+    </div>
+
+    <section style="padding-top:10px">
+      <h2>What the law actually says</h2>
+      <p>
+        Article 16(1): a product covered by the regulation “shall not be placed on the market unless there is an
+        economic operator established in the Union who is responsible for the tasks set out in Article 4(3) of
+        Regulation (EU) 2019/1020 in respect to that product”.
+      </p>
+      <p>
+        Article 3(13) then defines who that can be: the manufacturer when established in the EU, the importer
+        where the manufacturer is not, an authorised representative appointed in writing, or a fulfilment
+        service provider where none of the others exists.
+      </p>
+      <div class="callout warn">
+        <p>
+          The role is not decorative. Article 16(2) adds a duty to check, regularly, that the product still
+          complies with its technical documentation, and to show evidence of those checks to a market
+          surveillance authority on request.
+        </p>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <h2>The four ways to satisfy it</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Option</th><th>Cost</th><th>Works when</th><th>Watch out</th></tr></thead>
+          <tbody>
+            {options.map((o) => (
+              <tr>
+                <td><strong>{o.who}</strong></td>
+                <td style="white-space:nowrap">{o.cost}</td>
+                <td style="font-size:.9rem">{o.pro}</td>
+                <td style="font-size:.9rem">{o.con}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer" style="border:0;padding-top:8px">
+        Cost ranges are what specialist providers charged in 2026 for a small catalogue. They are not quotes.
+      </p>
+    </section>
+
+    <section style="padding-top:0">
+      <h2>What the responsible person has to be able to do</h2>
+      <div class="obligation">
+        <ul class="check-list">
+          <li>Hold, or have access to, the technical documentation and the EU declaration of conformity where one applies.</li>
+          <li>Verify that the product still matches the documentation, and record the checks.</li>
+          <li>Answer a market surveillance authority in an official EU language, within the deadline it sets.</li>
+          <li>Take corrective action — withdrawal or recall — when a product turns out to be unsafe.</li>
+          <li>Cooperate with the Safety Business Gateway notifications where the manufacturer is outside the EU.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section style="padding-top:0">
+      <h2>What the mandate must contain</h2>
+      <div class="card">
+        <ol style="margin-bottom:0">
+          <li>Both legal entities, with registration numbers and addresses.</li>
+          <li>The products covered — brand, category, and the model list or a rule for adding models.</li>
+          <li>The delegated tasks, referencing Article 4(3) of Regulation (EU) 2019/1020 and the GPSR.</li>
+          <li>The documentation the manufacturer must hand over and keep updated.</li>
+          <li>The duration, the termination clause, and what happens to the file afterwards.</li>
+          <li>Signature by someone authorised to bind the manufacturer.</li>
+        </ol>
+      </div>
+      <p style="margin-top:18px">
+        The compliance pack includes an editable mandate with these clauses already drafted, plus the
+        one-page risk assessment the responsible person will ask you for.
+      </p>
+      <p><a class="btn btn-primary" href={`${b}pack/`}>See the pack →</a></p>
+    </section>
+
+    <section style="padding-top:0">
+      <h2>Questions</h2>
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+
+    <p class="disclaimer">
+      Based on Regulation (EU) 2023/988 and Regulation (EU) 2019/1020, checked 8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

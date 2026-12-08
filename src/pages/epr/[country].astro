@@ -1,0 +1,172 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { tier1, type Country } from '../../data/countries';
+
+const b = import.meta.env.BASE_URL;
+
+export function getStaticPaths() {
+  return tier1.map((country) => ({ params: { country: country.slug }, props: { country } }));
+}
+
+const { country } = Astro.props as { country: Country };
+
+const schemeRows = [
+  { key: 'packaging', label: 'Packaging', info: country.packaging },
+  { key: 'weee', label: 'Electricals (WEEE)', info: country.weee },
+  { key: 'batteries', label: 'Batteries', info: country.batteries },
+  ...(country.textiles ? [{ key: 'textiles', label: 'Textiles', info: country.textiles }] : []),
+].filter((r) => r.info && r.info.required);
+
+const otherCountries = tier1.filter((c) => c.code !== country.code).slice(0, 6);
+
+const faqs = [
+  {
+    q: `Do I need an EPR registration to sell into ${country.name}?`,
+    a: `If you place a packaged product on the ${country.name} market, yes — packaging EPR applies. ${
+      country.weee.required ? 'Electrical and electronic equipment also requires a WEEE registration. ' : ''
+    }${country.batteries.required ? 'Batteries require a separate battery registration, including batteries sealed into a device. ' : ''}The registration must exist before the first sale, not after.`,
+  },
+  {
+    q: `Which number does ${country.name} ask for on marketplaces?`,
+    a: `The identifier is ${schemeRows[0]?.info.idLabel ?? 'the national registration number'}. Marketplaces validate the format as well as the presence of the number, so a number copied from another country will not pass.`,
+  },
+  {
+    q: `Can a non-EU company register directly in ${country.name}?`,
+    a: `In most cases yes, but several schemes require a local representative, a fiscal representative or a bank account in the country. Where that is the case the country guide names the role you need to appoint.`,
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `EPR registration in ${country.name}`,
+    about: `Extended producer responsibility in ${country.name}`,
+    dateModified: SITE.lastVerified,
+    inLanguage: 'en',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'EPR', item: SITE.url + '/epr/' },
+      { '@type': 'ListItem', position: 3, name: country.name, item: `${SITE.url}/epr/${country.slug}/` },
+    ],
+  },
+];
+---
+<Base
+  title={`EPR registration in ${country.name} — packaging, WEEE and batteries`}
+  description={`How to register for extended producer responsibility in ${country.name}: the register, the authority, the identifier marketplaces request, and the steps a seller has to take before listing.`}
+  path={`/epr/${country.slug}/`}
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}epr/`}>EPR</a><span>/</span>{country.name}
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">{country.flag} {country.localName} · checked 8 December 2026</span>
+      <h1>EPR registration in {country.name}</h1>
+      <p>{country.summary}</p>
+    </div>
+
+    <div class="callout">
+      <p style="margin:0">
+        Consumer-facing information must be in <strong>{country.languages.map((l) => l.toUpperCase()).join(' and ')}</strong>.
+        The GPSR requires warnings in a language consumers understand, which for this market means the language(s) above.
+      </p>
+    </div>
+
+    <h2>What you have to register</h2>
+    <div class="grid" style="gap:14px">
+      {schemeRows.map((r) => (
+        <div class="obligation">
+          <h4>{r.label} <span class="tag">{r.info.idLabel ?? 'Registration'}</span></h4>
+          <dl class="kv" style="font-size:.94rem;margin:0">
+            <dt>Register with</dt>
+            <dd>
+              {r.info.register}
+              {r.info.url && <a href={r.info.url} target="_blank" rel="noopener nofollow" style="margin-left:8px">Official register ↗</a>}
+            </dd>
+            {r.info.authority && <><dt>Authority</dt><dd>{r.info.authority}</dd></>}
+            {r.info.notes && <><dt>Watch out</dt><dd>{r.info.notes}</dd></>}
+          </dl>
+        </div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:36px">Order of work</h2>
+    <div class="steps">
+      <div class="step"><div><strong>Decide who is the producer.</strong> If you ship from outside the EU straight to a consumer in {country.name}, that is you — not your logistics partner.</div></div>
+      <div class="step"><div><strong>Register and get the number.</strong> Registration is usually online. Keep the confirmation PDF: marketplaces ask for a screenshot of it as well as the number.</div></div>
+      <div class="step"><div><strong>Sign with the scheme and declare volumes.</strong> The register issues the number; the scheme charges for the volumes. These are two different counterparties in most member states.</div></div>
+      <div class="step"><div><strong>Label the packaging.</strong> {country.code === 'FR' ? 'Triman and Info-tri are mandatory on household packaging in France.' : country.code === 'DE' ? 'Germany requires the LUCID number on the marketplace listing; the packaging itself carries the material and sorting marks.' : 'Apply the national sorting and material marks the scheme issues.'}</div></div>
+      <div class="step"><div><strong>Submit to every marketplace.</strong> Amazon, eBay, Etsy and OTTO each have a per-country compliance form. One rejection does not propagate to the others.</div></div>
+    </div>
+
+    {country.notes && country.notes.length > 0 && (
+      <section style="padding-bottom:0">
+        <h2>Local details sellers get wrong</h2>
+        <ul>
+          {country.notes.map((n) => <li>{n}</li>)}
+        </ul>
+      </section>
+    )}
+
+    <section style="padding-bottom:0">
+      <h2>Check your whole product range</h2>
+      <p>
+        Packaging is only one of four schemes. Run the free check with your product category and every country you
+        sell to and you get the full set — including the registrations you did not know applied.
+      </p>
+      <p>
+        <a class="btn btn-primary" href={`${b}checker/?c=${country.code}`}>Check my obligations in {country.name} →</a>
+      </p>
+    </section>
+
+    <section style="padding-bottom:0">
+      <h2>Other markets</h2>
+      <div class="chips">
+        {otherCountries.map((c) => (
+          <a class="chip" href={`${b}epr/${c.slug}/`}><span class="flag">{c.flag}</span>{c.name}</a>
+        ))}
+        <a class="chip" href={`${b}epr/`}>All 27 →</a>
+      </div>
+    </section>
+
+    <section style="padding-bottom:0">
+      <h2>Questions</h2>
+      {faqs.map((f) => (
+        <details class="faq-item">
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </section>
+
+    <p class="disclaimer">
+      Compiled from the {country.name} register and the national implementing law, last checked 8 December 2026.
+      {country.confidence === 'medium' ? ' This market is summarised: confirm the current scheme operator on the national register before paying.' : ''}
+      {' '}Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+  .flag { font-size: 1.05rem; }
+</style>

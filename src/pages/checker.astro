@@ -1,0 +1,216 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { COUNTRIES } from '../data/countries';
+import { CATEGORIES } from '../data/categories';
+import { SCHEMES } from '../data/schemes';
+import { LANGS } from '../data/languages';
+
+const t1 = COUNTRIES.filter((c) => c.tier === 1);
+const t2 = COUNTRIES.filter((c) => c.tier === 2);
+
+const data = {
+  base: import.meta.env.BASE_URL,
+  countries: COUNTRIES,
+  categories: CATEGORIES,
+  schemes: SCHEMES,
+  langs: LANGS,
+};
+
+const faqs = [
+  {
+    q: 'Is this really free?',
+    a: 'Yes. The checker and the label generator are free and do not require an account. We sell a paid documentation pack for sellers who want the registration walkthroughs and ready-to-use templates.',
+  },
+  {
+    q: 'Does the checker work for non-EU sellers shipping direct to consumers?',
+    a: 'Yes, and that is the case it is built for. A seller outside the EU shipping to an EU consumer is usually treated as the producer for packaging EPR purposes, and needs an EU responsible person under Article 16 of the GPSR.',
+  },
+  {
+    q: 'Are the results legally binding?',
+    a: 'No. The report is an informational summary of public obligations, checked on 8 December 2026. Marketplaces and national authorities remain the final arbiter, so confirm each registration on the official register linked in your result.',
+  },
+  {
+    q: 'How often do the rules change?',
+    a: 'Frequently in 2026. The Packaging and Packaging Waste Regulation applies from 12 August 2026, the Battery Regulation adds registration duties in stages, and several member states are still rolling out textile EPR. We re-check the country data and date every page.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'EU compliance check for sellers',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    description:
+      'Free GPSR and EPR compliance checker for Amazon, eBay, Etsy and Shopify sellers shipping into the EU.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Compliance check', item: SITE.url + '/checker/' },
+    ],
+  },
+];
+---
+<Base
+  title="EU compliance check — GPSR and EPR obligations in 2 minutes"
+  description="Free checker for cross-border sellers. Enter your product, the countries you sell to and where your business is based, and get the GPSR and EPR registrations you need, with the official register for each country."
+  path="/checker/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a><span>/</span>Compliance check</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Free tool · no signup</span>
+      <h1>What do you actually have to register to sell into the EU?</h1>
+      <p>
+        Answer four questions. You get the exact registrations, the register to use in each country, the label
+        elements your listing must show, and an order of work. Built on the GPSR text and the Packaging and
+        Packaging Waste Regulation.
+      </p>
+    </div>
+
+    <section class="section-tight" style="padding-top:26px">
+      <div class="card" style="padding:26px">
+        <fieldset style="border:0;padding:0;margin:0 0 26px">
+          <legend style="font-weight:640;font-size:1.05rem;margin-bottom:4px">1. Which EU markets do you sell to?</legend>
+          <p class="muted-sm" style="margin:0 0 12px">Pick every country you ship to. <span id="country-count">2</span> selected.
+            <button class="linkbtn" id="select-all" type="button">Top 12</button> ·
+            <button class="linkbtn" id="clear-all" type="button">Reset</button>
+          </p>
+          <div class="choice-grid">
+            {t1.map((c) => (
+              <label class="choice">
+                <input type="checkbox" name="country" value={c.code} />
+                <span><span class="flag">{c.flag}</span> {c.name}</span>
+              </label>
+            ))}
+          </div>
+          <details style="margin-top:10px">
+            <summary class="muted-sm" style="cursor:pointer">Other EU member states ({t2.length})</summary>
+            <div class="choice-grid" style="margin-top:10px">
+              {t2.map((c) => (
+                <label class="choice">
+                  <input type="checkbox" name="country" value={c.code} />
+                  <span><span class="flag">{c.flag}</span> {c.name}</span>
+                </label>
+              ))}
+            </div>
+          </details>
+        </fieldset>
+
+        <fieldset style="border:0;padding:0;margin:0 0 26px">
+          <legend style="font-weight:640;font-size:1.05rem;margin-bottom:10px">2. What do you sell?</legend>
+          <div class="choice-grid">
+            {CATEGORIES.map((c) => (
+              <label class="choice">
+                <input type="radio" name="category" value={c.id} />
+                <span>{c.emoji} {c.name}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="grid grid-2" style="gap:26px">
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend style="font-weight:640;font-size:1.05rem;margin-bottom:10px">3. Where is your business?</legend>
+            <div class="choice-grid" style="grid-template-columns:1fr">
+              <label class="choice"><input type="radio" name="base" value="eu" /><span>Established in the EU / EEA</span></label>
+              <label class="choice"><input type="radio" name="base" value="non-eu" /><span>Outside the EU <small>UK, US, China, Turkey, UAE…</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset style="border:0;padding:0;margin:0">
+            <legend style="font-weight:640;font-size:1.05rem;margin-bottom:10px">Your role in the supply chain</legend>
+            <div class="choice-grid" style="grid-template-columns:1fr">
+              <label class="choice"><input type="radio" name="role" value="brand" /><span>Brand owner / manufacturer</span></label>
+              <label class="choice"><input type="radio" name="role" value="importer" /><span>Importer</span></label>
+              <label class="choice"><input type="radio" name="role" value="reseller" /><span>Reseller of another brand</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <fieldset style="border:0;padding:0;margin:24px 0 0">
+          <legend style="font-weight:640;font-size:1.05rem;margin-bottom:10px">4. Where do you list?</legend>
+          <div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="channel" value="amazon" /><span>Amazon</span></label>
+            <label class="choice"><input type="checkbox" name="channel" value="ebay" /><span>eBay</span></label>
+            <label class="choice"><input type="checkbox" name="channel" value="etsy" /><span>Etsy</span></label>
+            <label class="choice"><input type="checkbox" name="channel" value="own" /><span>Own shop / Shopify</span></label>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <div id="result" aria-live="polite"></div>
+
+    <noscript>
+      <div class="callout warn">The checker needs JavaScript. You can still read the same rules on the <a href={`${import.meta.env.BASE_URL}epr/`}>EPR country pages</a> and the <a href={`${import.meta.env.BASE_URL}gpsr/`}>GPSR guide</a>.</div>
+    </noscript>
+
+    <section>
+      <h2>Questions sellers ask before they start</h2>
+      <div class="grid grid-2">
+        {faqs.map((f) => (
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1.05rem">{f.q}</h3>
+            <p style="margin:0;color:var(--muted);font-size:.95rem">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section-soft" style="margin:0 -24px;padding-left:24px;padding-right:24px">
+      <div class="wrap">
+        <h2>What the result is based on</h2>
+        <div class="grid grid-3">
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1.02rem">GPSR Art. 16 &amp; 19</h3>
+            <p style="margin:0;font-size:.93rem;color:var(--muted)">Responsible person, and the four elements every distance-sales offer must show.</p>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1.02rem">PPWR Art. 45</h3>
+            <p style="margin:0;font-size:.93rem;color:var(--muted)">Marketplaces must obtain proof of packaging EPR registration before enabling a listing.</p>
+          </div>
+          <div class="card" style="box-shadow:none">
+            <h3 style="font-size:1.02rem">27 national registers</h3>
+            <p style="margin:0;font-size:.93rem;color:var(--muted)">LUCID, SYDEREP, CONAI, BDO, EAK, Fost Plus, Afvalfonds and the rest — with the identifier marketplaces expect.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="checker-data" set:html={JSON.stringify(data)} />
+  <script>
+    import '../scripts/checker.js';
+  </script>
+</Base>
+
+<style>
+  .linkbtn {
+    background: none; border: 0; color: var(--accent-ink); font: inherit; font-size: .85rem;
+    cursor: pointer; padding: 0 2px; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .muted-sm { font-size: .86rem; color: var(--muted); }
+  :global(.country-block) { margin: 22px 0 30px; }
+  :global(.country-head) { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  :global(.country-head h3) { margin: 0; font-size: 1.12rem; }
+  :global(.flag) { font-size: 1.15rem; margin-right: 4px; }
+  :global(.result-kicker) { font-size: .76rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-ink); font-weight: 650; }
+  :global(.check-list li) { font-size: .95rem; }
+</style>

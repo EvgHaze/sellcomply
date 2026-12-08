@@ -1,4 +1,257 @@
 ---
-const base = import.meta.env.BASE_URL;
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { tier1, COUNTRIES } from '../data/countries';
+
+const b = import.meta.env.BASE_URL;
+
+const changed = [
+  {
+    tag: 'Since 12 Aug 2026',
+    title: 'Marketplaces must check your EPR number',
+    body:
+      'Under the Packaging and Packaging Waste Regulation (EU) 2025/40, Amazon, eBay, Etsy and OTTO have to obtain proof of packaging EPR registration before they let you list. A listing without a valid registration number per country is a listing that can be suspended.',
+    href: '/epr/',
+    cta: 'The country-by-country register',
+  },
+  {
+    tag: 'Since 13 Dec 2024',
+    title: 'Every online offer needs four pieces of information',
+    body:
+      'Article 19 of the GPSR requires the manufacturer’s identity, an EU responsible person when the manufacturer is outside the EU, product identification, and warnings in the language of the destination country — inside the listing itself.',
+    href: '/gpsr/',
+    cta: 'What the listing must contain',
+  },
+  {
+    tag: 'Rolling out',
+    title: 'Batteries are a separate registration',
+    body:
+      'The Battery Regulation (EU) 2023/1542 treats a sealed-in lithium cell as a battery placed on the market. Sellers who registered only for WEEE are still missing a battery registration in most member states.',
+    href: '/gpsr/label-generator/',
+    cta: 'Generate the warning text',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I need this if I sell on Amazon only?',
+    a: 'Especially then. Amazon asks for an EPR registration number per country and for the EU responsible person on the listing. Sellers who cannot produce them get listings blocked at the catalogue stage, often weeks after launch.',
+  },
+  {
+    q: 'I am based outside the EU. Does any of this apply to me?',
+    a: 'Yes. Distance selling into the EU makes you the producer for packaging EPR in most member states, and Article 16 of the GPSR requires an EU-established responsible person before the first sale.',
+  },
+  {
+    q: 'Is the check really free?',
+    a: 'Yes, and there is no account. The paid product is a documentation pack: registration walkthroughs for each country, the responsible-person mandate, the risk-assessment template and marketplace submission text.',
+  },
+  {
+    q: 'How accurate is the country data?',
+    a: 'Each country page names the register, the authority and the identifier format, and carries the date it was last checked. Registers and scheme operators change, so every page links to the official source you should confirm against.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'SellComply',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    description:
+      'Free GPSR and EPR compliance checker and label generator for sellers shipping into the European Union.',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
 ---
-<html><head><title>SellComply</title></head><body><h1>ok</h1></body></html>
+<Base
+  title="SellComply — EU compliance for sellers, without the guesswork"
+  description="Free GPSR and EPR compliance check for Amazon, eBay, Etsy and Shopify sellers. Find the registrations you need in 27 EU markets, generate the label text, and get paperwork marketplaces accept."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">27 EU markets · checked 8 December 2026</span>
+      <h1>Sell into the EU<br />without getting delisted.</h1>
+      <p class="lede">
+        Marketplaces now check your EPR registration before they let you list, and the GPSR requires an
+        EU responsible person on every offer. Find out what you need, in which country, and in what order —
+        in about two minutes.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href={`${b}checker/`}>Run the free compliance check</a>
+        <a class="btn btn-ghost btn-lg" href={`${b}gpsr/label-generator/`}>Generate a label</a>
+      </div>
+      <div class="microproof">
+        <span>✓ No signup</span>
+        <span>✓ Works for non-EU sellers</span>
+        <span>✓ Built on the regulation text</span>
+        <span>✓ Print-ready output</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <a class="card card-link" href={`${b}checker/`}>
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <h3>Compliance check</h3>
+          <p>Four questions about your product and markets. You get the registrations, the registers and the identifiers.</p>
+          <span class="go">Start the check →</span>
+        </a>
+        <a class="card card-link" href={`${b}gpsr/label-generator/`}>
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4L11 3.8 3.8 11l9.6 9.6a2 2 0 0 0 2.8 0l4.4-4.4a2 2 0 0 0 0-2.8z"/><path d="M7 11h.01M11 15h.01"/></svg>
+          </div>
+          <h3>GPSR label generator</h3>
+          <p>Manufacturer, EU responsible person and warnings, in the language of each country you sell to. Print-ready A4 labels and listing text.</p>
+          <span class="go">Open the generator →</span>
+        </a>
+        <a class="card card-link" href={`${b}epr/`}>
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>
+          </div>
+          <h3>EPR by country</h3>
+          <p>LUCID, SYDEREP, CONAI, BDO, EAK, Fost Plus, Afvalfonds — who to register with and which number the marketplaces validate.</p>
+          <span class="go">Browse the registers →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What changed, and what it costs sellers who missed it</h2>
+        <p>Three regulatory shifts created the current wave of blocked listings. Each one is enforced by the marketplace, not by a distant authority.</p>
+      </div>
+      <div class="grid grid-3">
+        {changed.map((c) => (
+          <div class="card">
+            <span class="tag">{c.tag}</span>
+            <h3 style="margin-top:14px">{c.title}</h3>
+            <p style="font-size:.95rem">{c.body}</p>
+            <a class="go" href={`${b}${c.href.replace(/^\//, '')}`} style="color:var(--accent-ink);font-weight:600;font-size:.9rem">{c.cta} →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:48px;align-items:center">
+        <div>
+          <h2>Built the way a compliance officer would read it</h2>
+          <p>
+            Most guides describe the regulation. Sellers need the operating procedure: which register, which
+            identifier format, which document goes into the marketplace form, and what to do when the answer
+            is “you need a different number for that country”.
+          </p>
+          <ul class="check-list">
+            <li>Every country page names the register, the authority and the exact identifier format.</li>
+            <li>Each entry shows the date it was last checked against the official source.</li>
+            <li>Country data covers packaging, WEEE, batteries and textiles — the four schemes that block listings.</li>
+            <li>Non-EU sellers get the responsible-person path first, because nothing else works without it.</li>
+          </ul>
+        </div>
+        <div class="card" style="background:var(--bg-tint);border-color:#cfe7e1">
+          <h3 style="margin-bottom:10px">A typical non-EU seller, three months in</h3>
+          <dl class="kv" style="font-size:.93rem">
+            <dt>Product</dt><dd>Wireless earbuds, sold in DE, FR, IT, ES</dd>
+            <dt>Missing</dt><dd>EU responsible person, LUCID, WEEE (DE/IT), batteries (all four), IDU (FR)</dd>
+            <dt>Blocked by</dt><dd>Amazon catalogue check, then a GPSR listing takedown</dd>
+            <dt>Order of work</dt><dd>Responsible person → LUCID → WEEE/batteries → France IDU → labels → relist</dd>
+          </dl>
+          <p class="muted-sm" style="margin:14px 0 0;font-size:.85rem;color:var(--muted)">Sequence matters: registering for packaging before appointing a responsible person is the most common wasted payment.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Where do you sell?</h2>
+        <p>Start with the market that is blocking you. Each page covers packaging, WEEE, batteries and textiles for that country.</p>
+      </div>
+      <div class="chips">
+        {tier1.map((c) => (
+          <a class="chip" href={`${b}epr/${c.slug}/`}><span class="flag">{c.flag}</span>{c.name}</a>
+        ))}
+        <a class="chip" href={`${b}epr/`}>All {COUNTRIES.length} member states →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:40px;align-items:start">
+        <div>
+          <h2>Free tools, paid paperwork</h2>
+          <p>
+            The check and the label generator are free forever, without an account. If you want the
+            registration walkthroughs, the mandate letter and the templates marketplaces accept, that is the
+            compliance pack — one payment, no subscription.
+          </p>
+          <p><a class="btn btn-primary" href={`${b}pack/`}>See what is in the pack — {SITE.price}</a></p>
+        </div>
+        <div class="price-card">
+          <span class="tag tag-ok">One-time</span>
+          <div class="price" style="margin-top:12px">{SITE.price} <small>· instant download</small></div>
+          <ul class="check-list" style="margin-top:16px">
+            <li>27-country registration playbook with the identifier formats</li>
+            <li>EU responsible person mandate letter (editable)</li>
+            <li>GPSR risk-assessment template, one page per product</li>
+            <li>Label and listing-text sheets for the 10 largest markets</li>
+            <li>Marketplace submission text for Amazon, eBay and OTTO</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap narrow">
+      <h2>Questions sellers ask</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details class="faq-item">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+    padding: 16px 0;
+  }
+  .faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 1.02rem;
+    list-style: none;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

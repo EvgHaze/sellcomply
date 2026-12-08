@@ -1,0 +1,128 @@
+---
+import Base from '../layouts/Base.astro';
+import { PRICE, RAILS, WALLETS } from '../lib/payments';
+
+const b = import.meta.env.BASE_URL;
+const hasWallet = WALLETS.some((w) => w.address);
+const cardRail = RAILS.find((r) => r.id === 'card');
+const cryptoRail = RAILS.find((r) => r.id === 'crypto');
+const ruRail = RAILS.find((r) => r.id === 'ru');
+---
+<Base
+  title="Buy the EU Compliance Pack — card or crypto"
+  description="One-time purchase of the SellComply EU Compliance Pack. Pay by card, Apple Pay, USDT, USDC, BTC or ETH. Instant download."
+  path="/pay/"
+  noindex={true}
+>
+  <div class="wrap narrow" style="padding-top:34px">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Checkout</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Checkout</span>
+      <h1>{PRICE.product}</h1>
+      <p>One payment. No subscription. The pack downloads immediately after the payment is confirmed.</p>
+    </div>
+
+    <div class="card" style="padding:26px;margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:640">Total</div>
+          <div class="price">{PRICE.display} <small>incl. VAT where applicable</small></div>
+        </div>
+        <span class="tag tag-ok">Instant delivery</span>
+      </div>
+    </div>
+
+    <div class="grid" style="gap:14px">
+      <!-- Card -->
+      <div class="card rail">
+        <div class="rail-head">
+          <div class="icon-badge" style="margin:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0;font-size:1.05rem">{cardRail?.label}</h3>
+            <p style="margin:2px 0 0;font-size:.88rem;color:var(--muted)">{cardRail?.hint}</p>
+          </div>
+        </div>
+        {cardRail?.enabled && cardRail.url ? (
+          <a class="btn btn-primary" href={cardRail.url}>Pay by card →</a>
+        ) : (
+          <span class="tag tag-warn" style="justify-self:start">Card checkout is being connected</span>
+        )}
+      </div>
+
+      <!-- Crypto -->
+      <div class="card rail">
+        <div class="rail-head">
+          <div class="icon-badge" style="margin:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 8h4a2.5 2.5 0 0 1 0 5h-4zM9.5 13h4.5a2.5 2.5 0 0 1 0 5H9.5z"/><path d="M11 6v2M11 18v2"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0;font-size:1.05rem">{cryptoRail?.label}</h3>
+            <p style="margin:2px 0 0;font-size:.88rem;color:var(--muted)">{cryptoRail?.hint}</p>
+          </div>
+        </div>
+
+        {cryptoRail?.url ? (
+          <a class="btn btn-primary" href={cryptoRail.url}>Pay with crypto →</a>
+        ) : hasWallet ? (
+          <>
+            <p style="font-size:.9rem;margin:0 0 10px">Send <strong>{PRICE.display}</strong> in the equivalent of the asset you use to one of these addresses, then email the transaction hash to <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a>. We send the pack as soon as the transfer confirms.</p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Asset</th><th>Network</th><th>Address</th></tr></thead>
+                <tbody>
+                  {WALLETS.filter((w) => w.address).map((w) => (
+                    <tr>
+                      <td><strong>{w.asset}</strong></td>
+                      <td>{w.network}</td>
+                      <td><code style="font-size:.78rem;word-break:break-all">{w.address}</code></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ) : (
+          <div class="callout" style="margin:0">
+            <p style="margin:0;font-size:.92rem">
+              Crypto checkout is wired and waiting for the wallet address or the processor invoice link.
+              Until it is added, write to <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a> and we
+              will invoice you in USDT, USDC, BTC or ETH within one business day.
+            </p>
+          </div>
+        )}
+      </div>
+
+      <!-- RU -->
+      <div class="card rail">
+        <div class="rail-head">
+          <div class="icon-badge" style="margin:0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15h4"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0;font-size:1.05rem">{ruRail?.label}</h3>
+            <p style="margin:2px 0 0;font-size:.88rem;color:var(--muted)">{ruRail?.hint}</p>
+          </div>
+        </div>
+        {ruRail?.enabled && ruRail.url ? (
+          <a class="btn btn-primary" href={ruRail.url}>Оплатить картой РФ →</a>
+        ) : (
+          <span class="tag" style="justify-self:start">Connect YooKassa or a Boosty link</span>
+        )}
+      </div>
+    </div>
+
+    <p class="disclaimer" style="margin-top:26px">
+      VAT: the pack is a digital service. For EU business buyers, add your VAT ID in the payment provider’s
+      checkout to apply the reverse-charge rule. Refunds: 14-day right of withdrawal does not apply once the
+      download has started, per the exception for digital content supplied immediately.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .rail { display: grid; gap: 14px; }
+  .rail-head { display: flex; gap: 14px; align-items: flex-start; }
+</style>

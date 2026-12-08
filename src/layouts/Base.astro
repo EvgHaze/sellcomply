@@ -1,0 +1,146 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../lib/site';
+import { abs } from '../lib/url';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+}
+
+const { title, description, path, noindex = false, jsonLd = [] } = Astro.props;
+const canonical = abs(path, SITE.url);
+const fullTitle = title.includes(SITE.name) ? title : `${title} · ${SITE.name}`;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+  logo: abs('/favicon.svg', SITE.url),
+};
+const site = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  inLanguage: 'en',
+};
+const blocks = [org, site, ...jsonLd];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex,nofollow" />}
+    <meta name="theme-color" content="#0a1b2a" />
+    <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${import.meta.env.BASE_URL}sitemap.xml`} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    {blocks.map((b) => (
+      <script type="application/ld+json" set:html={JSON.stringify(b)} />
+    ))}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <div class="announce">
+      <strong>PPWR</strong> marketplace checks are live since 12 Aug 2026 — Amazon and eBay now request an EPR number per country.
+      <a href={`${import.meta.env.BASE_URL}epr/`}>See what changed →</a>
+    </div>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={`${import.meta.env.BASE_URL}`}>
+          <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="26" height="26" rx="7" fill="#0a1b2a" />
+            <path d="M8 14.6l4 4 8-9" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          SellComply
+        </a>
+        <nav class="nav" aria-label="Main">
+          {NAV.map((item) => (
+            <a
+              href={`${import.meta.env.BASE_URL}${item.href.replace(/^\//, '')}`}
+              class={item.cta ? 'cta' : undefined}
+              aria-current={path === item.href ? 'page' : undefined}
+            >{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand" href={`${import.meta.env.BASE_URL}`} style="margin-bottom:12px">
+              <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <rect x="1" y="1" width="26" height="26" rx="7" fill="#0a1b2a" />
+                <path d="M8 14.6l4 4 8-9" stroke="#5eead4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              SellComply
+            </a>
+            <p style="font-size:.9rem;color:var(--muted);max-width:280px">
+              Practical EU product-compliance tools for sellers on Amazon, eBay, Etsy, OTTO and Shopify.
+              Built on the official texts. Not legal advice.
+            </p>
+          </div>
+          <div>
+            <h4>Tools</h4>
+            <ul>
+              <li><a href={`${import.meta.env.BASE_URL}checker/`}>Compliance check</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}gpsr/label-generator/`}>GPSR label generator</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}epr/`}>EPR by country</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}pack/`}>Compliance pack</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Countries</h4>
+            <ul>
+              <li><a href={`${import.meta.env.BASE_URL}epr/germany/`}>Germany</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}epr/france/`}>France</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}epr/italy/`}>Italy</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}epr/spain/`}>Spain</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}epr/`}>All 27 states →</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Company</h4>
+            <ul>
+              <li><a href={`${import.meta.env.BASE_URL}about/`}>About</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}contact/`}>Contact</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}privacy/`}>Privacy</a></li>
+              <li><a href={`${import.meta.env.BASE_URL}terms/`}>Terms</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© {new Date().getFullYear()} {SITE.name}. Information checked {new Date(SITE.lastVerified).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</span>
+          <span>SellComply is not a law firm and does not provide legal advice.</span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
