@@ -105,7 +105,7 @@ small { font-size: 0.85rem; }
   }
   .nav::-webkit-scrollbar { display: none; }
   .nav a { white-space: nowrap; font-size: .86rem; padding: 6px 9px; }
-  .nav a.cta { margin-left: 0; }
+  .nav a.cta { margin-left: 0; order: -1; margin-right: 4px; }
 }
 
 /* ---------- announcement ---------- */
