@@ -1,0 +1,124 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const calendar = [
+  {
+    when: 'January – March 2027',
+    what: 'Previous-year volume declarations',
+    who: 'Every producer registered in a packaging, WEEE or battery scheme',
+    action:
+      'Reconcile the forecast you filed when you registered against the volumes you actually placed on the market. Germany, the Netherlands, Belgium, Austria and Poland close their windows in this quarter — confirm the exact date with your scheme, not with a blog.',
+  },
+  {
+    when: '18 February 2027',
+    what: 'Battery passport goes live for industrial, LMT and EV batteries',
+    who: 'Manufacturers and importers of those battery classes',
+    action:
+      'The QR-linked digital record under the Battery Regulation (EU) 2023/1542 becomes mandatory. Consumer product sellers are not in scope yet, but battery suppliers will start asking for data.',
+  },
+  {
+    when: 'March – May 2027',
+    what: 'Packaging declarations and contribution invoices',
+    who: 'Producers in Italy, Spain, Portugal, France',
+    action:
+      'CONAI’s environmental declaration in Italy, the regional packaging declarations in Spain, and the French scheme declarations all land in this window. Fees are eco-modulated, so a material change in your packaging changes the invoice.',
+  },
+  {
+    when: 'April – June 2027',
+    what: 'WEEE and battery declarations',
+    who: 'Anyone registered for electricals or batteries',
+    action:
+      'Declare units and weight. Registrations that stay dormant for a year usually surface here as an unfiled declaration rather than a fee.',
+  },
+  {
+    when: 'September – December 2027',
+    what: 'New market entries and the 2028 labelling change',
+    who: 'Sellers adding countries or SKUs',
+    action:
+      'Any new country means a new registration, not a translation. Use the fourth quarter to prepare for the harmonised PPWR labelling that applies from 12 August 2028.',
+  },
+];
+
+const watch = [
+  'Textile EPR spreading beyond France, the Netherlands and Spain. Expect new registers and new identifiers.',
+  'The first delegated acts under the Ecodesign for Sustainable Products Regulation, including digital product passports for priority product groups.',
+  'Further PPWR implementing acts on recyclability and recycled content, which determine the 2030 design rules.',
+  'Marketplace enforcement tightening from format checks to certificate checks — the trend of 2026 continuing.',
+];
+---
+<Base
+  title="EU compliance deadlines 2027 — the seller calendar"
+  description="What closes when in 2027: packaging and WEEE declarations, the battery passport date, scheme fee windows and the PPWR labelling change coming in 2028."
+  path="/guides/eu-compliance-deadlines-2027/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EU compliance deadlines 2027', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [
+      { '@type': 'Question', name: 'When are EU packaging declarations due in 2027?', acceptedAnswer: { '@type': 'Answer', text: 'Most member states close the previous-year declaration in the first or second quarter of 2027. Germany, the Netherlands, Belgium, Austria and Poland sit in the first quarter; Italy, Spain, Portugal and France in the spring.' } },
+      { '@type': 'Question', name: 'Do I need to do anything for the battery passport in 2027?', acceptedAnswer: { '@type': 'Answer', text: 'The passport applies from 18 February 2027 to industrial batteries above 2 kWh, LMT batteries and EV batteries. Sellers of consumer devices are not in scope yet, but their battery suppliers will request data.' } },
+    ] },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>Deadlines 2027
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Calendar · updated 8 December 2026</span>
+      <h1>EU compliance deadlines 2027</h1>
+      <p>
+        The dates that actually cost money when missed: declaration windows, the battery passport, scheme invoices
+        and the labelling change waiting in 2028.
+      </p>
+    </div>
+
+    <div class="callout">
+      <p>
+        Registration is a one-off. The recurring work is the declaration, and it is where penalties usually start.
+        Put the date in your calendar when you register — not when the invoice arrives.
+      </p>
+    </div>
+
+    <div class="grid" style="gap:12px;margin:26px 0 34px">
+      {calendar.map((c) => (
+        <div class="obligation">
+          <h4 style="justify-content:space-between"><span>{c.what}</span><span class="tag">{c.when}</span></h4>
+          <p style="margin:0 0 6px;font-size:.92rem;color:var(--muted)"><strong style="color:var(--ink)">Who:</strong> {c.who}</p>
+          <p style="margin:0">{c.action}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2>On the watch list for 2027</h2>
+    <ul>
+      {watch.map((w) => <li>{w}</li>)}
+    </ul>
+
+    <h2 style="margin-top:30px">The 2028 date to plan for now</h2>
+    <p>
+      From 12 August 2028 the PPWR introduces a harmonised EU sorting label, replacing the national patchwork of
+      Triman, the German sorting marks and the rest. Packaging artwork approved in 2027 will need to be re-cut.
+      If you are briefing a supplier this year, ask whether the artwork can carry a label area that is easy to change.
+    </p>
+
+    <div class="callout warn">
+      <p>
+        Every date above except the battery passport is set nationally. Confirm it in your scheme’s producer portal
+        before you rely on it — the schemes publish the window, and they do not always publish it early.
+      </p>
+    </div>
+
+    <p style="margin-top:26px">
+      <a class="btn btn-primary" href={`${b}checker/`}>Check what applies to your product →</a>
+      <a class="btn btn-ghost" href="mailto:hello@sellcomply.eu?subject=Deadline%20calendar">Get monthly reminders</a>
+    </p>
+
+    <p class="disclaimer">
+      Compiled from the Battery Regulation, PPWR and the national producer-responsibility rules, checked 8 December
+      2026. Not legal advice. National deadlines are confirmed by each scheme and can move.
+    </p>
+  </div>
+</Base>
