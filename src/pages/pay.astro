@@ -1,8 +1,9 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { PRICE, RAILS, WALLETS } from '../lib/payments';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 const hasWallet = WALLETS.some((w) => w.address);
 const cardRail = RAILS.find((r) => r.id === 'card');
 const cryptoRail = RAILS.find((r) => r.id === 'crypto');

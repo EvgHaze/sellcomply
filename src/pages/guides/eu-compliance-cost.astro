@@ -1,8 +1,9 @@
 ---
+import { BASE } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../lib/site';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 
 const items = [
   ['State registration fee', '€0–120 per country', 'Most registers (LUCID, BDO, EAK) do not charge for the registration itself. A few charge a cost-based fee, capped by law.'],

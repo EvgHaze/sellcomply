@@ -1,4 +1,5 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
 import { COUNTRIES } from '../data/countries';
@@ -10,7 +11,7 @@ const t1 = COUNTRIES.filter((c) => c.tier === 1);
 const t2 = COUNTRIES.filter((c) => c.tier === 2);
 
 const data = {
-  base: import.meta.env.BASE_URL,
+  base: BASE,
   countries: COUNTRIES,
   categories: CATEGORIES,
   schemes: SCHEMES,
@@ -73,7 +74,7 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <div class="wrap">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={import.meta.env.BASE_URL}>Home</a><span>/</span>Compliance check</nav>
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={BASE}>Home</a><span>/</span>Compliance check</nav>
 
     <div class="page-head">
       <span class="eyebrow">Free tool · no signup</span>
@@ -159,7 +160,7 @@ const jsonLd = [
     <div id="result" aria-live="polite"></div>
 
     <noscript>
-      <div class="callout warn">The checker needs JavaScript. You can still read the same rules on the <a href={`${import.meta.env.BASE_URL}epr/`}>EPR country pages</a> and the <a href={`${import.meta.env.BASE_URL}gpsr/`}>GPSR guide</a>.</div>
+      <div class="callout warn">The checker needs JavaScript. You can still read the same rules on the <a href={`${BASE}epr/`}>EPR country pages</a> and the <a href={`${BASE}gpsr/`}>GPSR guide</a>.</div>
     </noscript>
 
     <section>

@@ -1,10 +1,11 @@
 ---
+import { BASE } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../lib/site';
 import { COUNTRIES, tier1 } from '../../data/countries';
 import { SCHEMES } from '../../data/schemes';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 
 const faqs = [
   {

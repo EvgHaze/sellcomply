@@ -1,9 +1,10 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
 import { tier1, COUNTRIES } from '../data/countries';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 
 const changed = [
   {

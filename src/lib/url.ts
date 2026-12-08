@@ -1,4 +1,5 @@
-const basePath = import.meta.env.BASE_URL.replace(/\/$/, '');
+import { BASE } from './base';
+const basePath = BASE.replace(/\/$/, '');
 
 /** Build an absolute, base-aware path for internal links. */
 export function u(path: string): string {

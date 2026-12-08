@@ -1,7 +1,8 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 ---
 <Base title="Contact" description="Contact SellComply about EU compliance for cross-border sellers, corrections to country data, or the compliance pack." path="/contact/">
   <div class="wrap narrow">

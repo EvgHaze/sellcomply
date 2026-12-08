@@ -1,8 +1,9 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { SITE } from '../lib/site';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 ---
 <Base title="About SellComply" description="Who builds SellComply, how the country data is compiled, and what the site does and does not promise." path="/about/">
   <div class="wrap narrow">

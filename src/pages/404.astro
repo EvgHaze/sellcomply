@@ -1,6 +1,7 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 ---
 <Base title="Page not found" description="This page does not exist." path="/404/" noindex={true}>
   <div class="wrap narrow" style="padding:80px 0">

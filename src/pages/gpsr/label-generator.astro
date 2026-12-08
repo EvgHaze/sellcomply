@@ -1,9 +1,10 @@
 ---
+import { BASE } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../lib/site';
 import { LANGS, WARNING_KEYS } from '../../data/languages';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 const data = { langs: LANGS };
 
 const jsonLd = [

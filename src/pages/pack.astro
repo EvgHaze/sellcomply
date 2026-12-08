@@ -1,9 +1,10 @@
 ---
+import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { PRICE } from '../lib/payments';
 import { LANGS } from '../data/languages';
 
-const b = import.meta.env.BASE_URL;
+const b = BASE;
 
 const inside = [
   {
