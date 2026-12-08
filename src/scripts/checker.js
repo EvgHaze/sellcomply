@@ -239,6 +239,7 @@ function render(scroll = true) {
 
         <div class="no-print" style="margin-top:26px;display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-ghost" id="print-btn" type="button">Print / save as PDF</button>
+          <button class="btn btn-ghost" id="copy-link" type="button">Copy link to this result</button>
           <a class="btn btn-primary" href="${DATA.base}pack/">Get the full compliance pack</a>
         </div>
         <p class="disclaimer">This report is generated from the information you entered and from public sources checked on 8 December 2026. It is not legal advice. Register formats, fees and scheme operators change — always confirm on the official register before paying.</p>
@@ -265,6 +266,17 @@ function render(scroll = true) {
   updateScore();
 
   el('print-btn')?.addEventListener('click', () => window.print());
+  el('copy-link')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    const original = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      btn.textContent = 'Link copied';
+    } catch {
+      btn.textContent = location.href;
+    }
+    setTimeout(() => (btn.textContent = original), 2000);
+  });
   if (scroll) out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   writeUrl();
 }

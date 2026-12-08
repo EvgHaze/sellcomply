@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const entries = [
+  {
+    date: '8 December 2026',
+    items: [
+      'Verified every national register link. Four were wrong and are now corrected: Italian batteries (cdcbatterie.it), Dutch WEEE (nationaalweeeregister.nl), Dutch textiles (stichtingupvtextiel.nl) and the Danish producer register (producentansvar.dk).',
+      'Added country pages for all 27 member states — 12 verified, 15 marked as summaries with a “what to check before paying” block.',
+      'Added a readiness score to the compliance check, so a seller can tick what is already in place and see what is left.',
+      'Published the UK → EU and US → EU guides, plus print-on-demand and Etsy guides.',
+      'Added a free one-page checklist PDF and a 4-page sample of the compliance pack.',
+      'Added a sources and methodology page listing every regulation and register used.',
+      'Package URLs rechecked and the pack PDFs regenerated.',
+    ],
+  },
+  {
+    date: '7 December 2026',
+    items: [
+      'First public version: compliance check, GPSR label generator in 24 languages, 12 country guides, 5 guides and the compliance pack.',
+      'Checkout prepared for card, crypto and Russian cards; crypto is live with a direct wallet address.',
+    ],
+  },
+];
+---
+<Base
+  title="Changelog — what changed in the data"
+  description="Dated record of corrections and additions to the SellComply country data, tools and guides."
+  path="/changelog/"
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'Changelog', dateModified: SITE.lastVerified }]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Changelog</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Data changes</span>
+      <h1>Changelog</h1>
+      <p>
+        Compliance pages that never change are pages nobody checked. This is the dated record of corrections,
+        new registers and tool changes — including the ones that were wrong before.
+      </p>
+    </div>
+
+    {entries.map((e) => (
+      <div style="margin-bottom:36px">
+        <h2 style="font-size:1.1rem;border-bottom:1px solid var(--line);padding-bottom:8px">{e.date}</h2>
+        <ul>
+          {e.items.map((i) => <li style="margin-bottom:6px">{i}</li>)}
+        </ul>
+      </div>
+    ))}
+
+    <div class="callout">
+      <p>
+        Spotted something wrong? Email <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a> with the country
+        and the register you checked. Corrections are applied to the page, the changelog and the pack.
+      </p>
+    </div>
+  </div>
+</Base>
