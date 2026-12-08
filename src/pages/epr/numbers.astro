@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { COUNTRIES } from '../../data/countries';
+
+const b = import.meta.env.BASE_URL;
+const rows = COUNTRIES.map((c) => ({
+  name: c.name,
+  slug: c.slug,
+  flag: c.flag,
+  packaging: c.packaging.idLabel ?? c.packaging.register ?? '—',
+  weee: c.weee.idLabel ?? '—',
+  batteries: c.batteries.idLabel ?? '—',
+  tier: c.tier,
+}));
+
+const faqs = [
+  {
+    q: 'What is an EPR number?',
+    a: 'The identifier a national producer-responsibility register issues when a producer registers. Marketplaces ask for it as proof that the producer is registered for the packaging, electrical or battery scheme in that country.',
+  },
+  {
+    q: 'Why does Amazon reject my EPR number?',
+    a: 'Usually one of three reasons: the format does not match the country, the number belongs to a different legal entity than the seller account, or the registration exists but the scheme contract behind it does not.',
+  },
+  {
+    q: 'Can I use one number for all EU countries?',
+    a: 'No. Each member state issues its own identifier through its own register. The German LUCID number has no legal effect in France, and the French IDU has none in Germany.',
+  },
+];
+---
+<Base
+  title="EPR number by country — formats and registers"
+  description="What an EPR registration number looks like in each EU country, which register issues it, and why marketplaces reject numbers that look valid."
+  path="/epr/numbers/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EPR number formats by country', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}epr/`}>EPR</a><span>/</span>Numbers</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Reference</span>
+      <h1>EPR number by country</h1>
+      <p>
+        What the identifier is called in each market, which register issues it, and the format a marketplace form
+        will accept. Use this when a submission is rejected and nobody tells you why.
+      </p>
+    </div>
+
+    <div class="table-wrap" style="margin-bottom:30px">
+      <table>
+        <thead><tr><th>Country</th><th>Packaging</th><th>WEEE</th><th>Batteries</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td style="white-space:nowrap">
+                {r.tier === 1 ? <a href={`${b}epr/${r.slug}/`}><span class="flag">{r.flag}</span> {r.name}</a> : <span><span class="flag">{r.flag}</span> {r.name}</span>}
+              </td>
+              <td style="font-size:.87rem">{r.packaging}</td>
+              <td style="font-size:.87rem">{r.weee}</td>
+              <td style="font-size:.87rem">{r.batteries}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>How to read the formats</h2>
+    <div class="grid grid-2">
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">Germany — two numbers, two registers</h3>
+        <p style="font-size:.93rem;margin:0">Packaging is <strong>DE</strong> plus thirteen digits, issued by LUCID. WEEE is <strong>DE</strong> plus eight digits, issued by stiftung ear. They look similar and are routinely swapped in marketplace forms.</p>
+      </div>
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">France — one IDU per scheme</h3>
+        <p style="font-size:.93rem;margin:0">The <strong>IDU</strong> (identifiant unique, also called UIN) is issued per EPR scheme through ADEME’s SYDEREP register. A packaging IDU is not a textile IDU, and a WEEE IDU is neither.</p>
+      </div>
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">Poland — one number for everything</h3>
+        <p style="font-size:.93rem;margin:0">The <strong>BDO</strong> number covers packaging, electricals and batteries. Being registered in BDO does not by itself mean the scheme contracts are in place.</p>
+      </div>
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">Italy — CONAI plus a consortium</h3>
+        <p style="font-size:.93rem;margin:0">The <strong>CONAI</strong> number identifies the producer; the material consortium (COREPLA, COMIECO, RICREA) handles the actual obligation per material.</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:32px">Three reasons a valid number gets rejected</h2>
+    <ol>
+      <li><strong>The entity does not match.</strong> Registrations are tied to a legal entity — and for WEEE, to a brand. A number held by your old company or your supplier is not yours.</li>
+      <li><strong>The format is from the wrong country.</strong> Marketplaces validate the prefix before they validate the registration. A French IDU pasted into the German field fails instantly.</li>
+      <li><strong>The registration exists, the contract does not.</strong> A register number without a scheme contract passes the form and fails an audit. Marketplaces increasingly ask for the certificate too.</li>
+    </ol>
+
+    <p style="margin-top:22px">
+      <a class="btn btn-primary" href={`${b}checker/`}>Check which numbers your product needs →</a>
+    </p>
+
+    <h2 style="margin-top:32px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Formats change and some registers use alphanumeric identifiers that are not described by a public pattern.
+      Where that is the case the table names the register rather than inventing a regex. Checked 8 December 2026.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .flag { font-size: 1.05rem; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
