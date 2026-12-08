@@ -97,6 +97,18 @@ small { font-size: 0.85rem; }
 }
 .nav a.cta:hover { background: var(--accent-ink); color: #fff; }
 
+.lang-switch {
+  display: inline-flex; gap: 1px; margin-right: 6px; padding: 2px;
+  border: 1px solid var(--line); border-radius: 100px; background: var(--bg-soft);
+}
+.lang-switch a {
+  font-size: .74rem; font-weight: 650; letter-spacing: .04em; color: var(--muted);
+  padding: 3px 8px; border-radius: 100px; text-decoration: none;
+}
+.lang-switch a[aria-current='true'] { background: var(--ink); color: #fff; }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a[aria-current='true']:hover { color: #fff; }
+
 @media (max-width: 860px) {
   .header-inner { height: auto; flex-wrap: wrap; padding: 10px 0 8px; gap: 10px; }
   .nav {

@@ -1,0 +1,178 @@
+---
+import Base from '../../layouts/Base.astro';
+import { tier1 } from '../../data/countries';
+
+const b = import.meta.env.BASE_URL;
+
+const cards = [
+  {
+    t: 'Проверка требований',
+    d: 'Четыре вопроса о товаре и рынках. На выходе — какие регистрации нужны, в каком реестре и какой номер примет маркетплейс.',
+    href: '/checker/',
+    cta: 'Пройти проверку',
+  },
+  {
+    t: 'Генератор этикеток GPSR',
+    d: 'Этикетка по ст. 16(3): производитель, ответственное лицо в ЕС, идентификатор товара и предупреждения на 24 языках.',
+    href: '/gpsr/label-generator/',
+    cta: 'Открыть генератор',
+  },
+  {
+    t: 'EPR по странам',
+    d: 'LUCID, SYDEREP, CONAI, BDO, EAK, Fost Plus, Afvalfonds — кто выдаёт номер и что именно проверяет Amazon.',
+    href: '/epr/',
+    cta: 'Смотреть реестры',
+  },
+];
+
+const changed = [
+  ['С 12 августа 2026', 'Маркетплейсы проверяют EPR-номер', 'По регламенту PPWR (ЕС) 2025/40 Amazon, eBay, Etsy и OTTO обязаны получить подтверждение регистрации производителя упаковки до публикации листинга.'],
+  ['С 13 декабря 2024', 'Четыре элемента в каждом оффере', 'Статья 19 GPSR: производитель, ответственное лицо в ЕС, идентификация товара и предупреждения на языке страны продажи — внутри листинга.'],
+  ['Поэтапно', 'Батарейки — отдельная регистрация', 'Регламент (ЕС) 2023/1542 считает батарейкой даже встроенную в устройство ячейку. Регистрация только по WEEE не закрывает это требование.'],
+];
+
+const faq = [
+  ['Что это за сайт?', 'Инструмент для продавцов, которые торгуют в ЕС: проверка требований GPSR и EPR, генератор этикеток и справочник по реестрам 27 стран. Базовые инструменты бесплатны и работают без регистрации.'],
+  ['Нужен ли мне ЕС-адрес?', 'Если производитель вне ЕС — да, нужно ответственное лицо, учреждённое в ЕС (ст. 16 GPSR). Это может быть импортёр, авторизованный представитель или фулфилмент-провайдер.'],
+  ['Инструменты на английском?', 'Да, сами инструменты на английском: так их использует большинство продавцов из UK, US и Китая. Эта страница и гайд по продаже из России — на русском.'],
+  ['Сколько стоит соответствие?', 'Для одного товара на одном рынке ориентировочно €250–500 в первый год: взнос в схему упаковки, ответственное лицо (если вы вне ЕС) и этикетка. Каждый новый рынок добавляет регистрацию.'],
+  ['Можно ли оплатить из России?', 'Да: карта РФ / СБП (подключается), крипта (USDT, USDC, ETH) или зарубежная карта. Платёжные ссылки появятся на странице оплаты.'],
+];
+---
+<Base
+  lang="ru"
+  title="SellComply — соответствие ЕС для продавцов"
+  description="Бесплатная проверка требований GPSR и EPR для продавцов, торгующих в ЕС. 27 стран, реестры, форматы номеров и генератор этикеток на 24 языках."
+  path="/ru/"
+>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">27 рынков ЕС · данные проверены 8 декабря 2026</span>
+      <h1>Торгуйте в ЕС<br />без блокировки листингов.</h1>
+      <p class="lede">
+        С 12 августа 2026 маркетплейсы обязаны проверять EPR-номер до публикации товара, а GPSR требует
+        ответственное лицо в ЕС в каждом оффере. Проверьте за две минуты, что именно нужно вам.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href={`${b}checker/`}>Бесплатная проверка</a>
+        <a class="btn btn-ghost btn-lg" href={`${b}gpsr/label-generator/`}>Генератор этикеток</a>
+      </div>
+      <div class="microproof">
+        <span>✓ Без регистрации</span>
+        <span>✓ Для продавцов из РФ, СНГ, UK, US, CN</span>
+        <span>✓ По тексту регламентов</span>
+        <span>✓ Инструменты на английском</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="grid grid-3">
+        {cards.map((c) => (
+          <a class="card card-link" href={`${b}${c.href.replace(/^\//, '')}`}>
+            <h3>{c.t}</h3>
+            <p>{c.d}</p>
+            <span class="go">{c.cta} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Что изменилось и чем это грозит</h2>
+        <p>Три изменения дали текущую волну блокировок. Каждое проверяет маркетплейс, а не далёкий регулятор.</p>
+      </div>
+      <div class="grid grid-3">
+        {changed.map(([tag, title, body]) => (
+          <div class="card">
+            <span class="tag">{tag}</span>
+            <h3 style="margin-top:14px">{title}</h3>
+            <p style="font-size:.95rem">{body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="grid grid-2" style="gap:40px;align-items:center">
+        <div>
+          <h2>Продавцам из России и СНГ</h2>
+          <p>
+            Требования ЕС не зависят от того, где зарегистрирован продавец. Если товар попадает на рынок ЕС —
+            упаковка, электроника и батарейки требуют регистрации, а GPSR требует ответственное лицо в Европе.
+          </p>
+          <p>
+            Отдельный гайд — о последовательности шагов, о том, что можно сделать удалённо, и о местах, где
+            обычно упираются: банк, аккаунт маркетплейса, представитель.
+          </p>
+          <p><a class="btn btn-primary" href={`${b}ru/sellers-from-russia/`}>Гайд: продажа в ЕС из России →</a></p>
+        </div>
+        <div class="card" style="background:var(--bg-tint);border-color:#cfe7e1">
+          <h3 style="margin-bottom:10px">Типичный кейс</h3>
+          <dl class="kv" style="font-size:.93rem">
+            <dt>Товар</dt><dd>Беспроводные наушники, продажи в DE, FR, IT, ES</dd>
+            <dt>Не хватает</dt><dd>Ответственное лицо в ЕС, LUCID, WEEE (DE/IT), батарейки (все 4), IDU (FR)</dd>
+            <dt>Блокирует</dt><dd>Проверка каталога Amazon, затем снятие листинга по GPSR</dd>
+            <dt>Порядок</dt><dd>Ответственное лицо → LUCID → WEEE/батарейки → IDU → этикетки → перепубликация</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <h2>Страны</h2>
+      <p style="color:var(--muted)">Начните с рынка, который блокирует продажи.</p>
+      <div class="chips">
+        {tier1.map((c) => (
+          <a class="chip" href={`${b}epr/${c.slug}/`}><span class="flag">{c.flag}</span>{c.name}</a>
+        ))}
+        <a class="chip" href={`${b}epr/`}>Все 27 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>Частые вопросы</h2>
+      {faq.map(([q, a]) => (
+        <details class="faq-item">
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-soft">
+    <div class="wrap">
+      <div class="card" style="display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div style="max-width:620px">
+          <h2 style="margin-bottom:6px;font-size:1.4rem">Пакет документов — €39, один раз</h2>
+          <p style="margin:0;color:var(--muted)">
+            Плейбук по 27 странам, мандат ответственного лица, шаблон оценки рисков, листы этикеток,
+            тексты для маркетплейсов и шаблон декларации соответствия.
+          </p>
+        </div>
+        <a class="btn btn-primary" href={`${b}pack/`}>Что внутри →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+  .flag { font-size: 1.05rem; }
+</style>

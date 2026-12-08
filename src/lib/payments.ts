@@ -35,12 +35,12 @@ export const RAILS: Rail[] = [
   },
   {
     id: 'crypto',
-    label: 'Crypto — USDT, USDC, BTC, ETH',
-    hint: 'Hosted crypto invoice (NOWPayments, CoinGate or Coinbase Commerce) or a direct transfer to the wallet below.',
+    label: 'Crypto — ETH, USDC, USDT (EVM)',
+    hint: 'Direct transfer to the wallet below, or a hosted invoice once a processor is connected. Send the equivalent of €39 and email the transaction hash.',
     enabled: true,
     url: '',
-    address: '',
-    network: 'USDT · TRC20',
+    address: '0x047F07360b4F7cfCC3c6ce2e16F18978Aa03Bbc6',
+    network: 'Ethereum / EVM',
     icon: 'crypto',
   },
   {
@@ -54,11 +54,13 @@ export const RAILS: Rail[] = [
 ];
 
 /** Wallet addresses for direct settlement, per asset. */
+const EVM = '0x047F07360b4F7cfCC3c6ce2e16F18978Aa03Bbc6';
+
 export const WALLETS = [
-  { asset: 'USDT', network: 'TRC20 (Tron)', address: '' },
-  { asset: 'USDC', network: 'ERC20 (Ethereum)', address: '' },
-  { asset: 'BTC', network: 'Bitcoin', address: '' },
-  { asset: 'ETH', network: 'Ethereum', address: '' },
+  { asset: 'ETH', network: 'Ethereum mainnet', address: EVM },
+  { asset: 'USDC', network: 'ERC20 (Ethereum)', address: EVM },
+  { asset: 'USDT', network: 'ERC20 (Ethereum)', address: EVM },
+  { asset: 'USDC', network: 'Base / Arbitrum / Polygon', address: EVM },
 ];
 
 export const isConfigured = () => RAILS.some((r) => r.enabled && (r.url || r.address));
