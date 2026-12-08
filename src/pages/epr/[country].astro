@@ -2,12 +2,12 @@
 import { BASE } from '../../lib/base';
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../lib/site';
-import { tier1, type Country } from '../../data/countries';
+import { COUNTRIES, tier1, type Country } from '../../data/countries';
 
 const b = BASE;
 
 export function getStaticPaths() {
-  return tier1.map((country) => ({ params: { country: country.slug }, props: { country } }));
+  return COUNTRIES.map((country) => ({ params: { country: country.slug }, props: { country } }));
 }
 
 const { country } = Astro.props as { country: Country };
@@ -75,7 +75,7 @@ const jsonLd = [
     </nav>
 
     <div class="page-head">
-      <span class="eyebrow">{country.flag} {country.localName} · checked 8 December 2026</span>
+      <span class="eyebrow">{country.flag} {country.localName} · {country.confidence === 'medium' ? 'summary · confirm on the register' : 'checked 8 December 2026'}</span>
       <h1>EPR registration in {country.name}</h1>
       <p>{country.summary}</p>
     </div>
@@ -114,6 +114,13 @@ const jsonLd = [
       <div class="step"><div><strong>Submit to every marketplace.</strong> Amazon, eBay, Etsy and OTTO each have a per-country compliance form. One rejection does not propagate to the others.</div></div>
     </div>
 
+    {country.confidence === 'medium' && (
+      <div class="callout warn">
+        <p style="margin:0 0 8px"><strong>This market is summarised.</strong> The obligation is certain; the scheme operator and the identifier format should be confirmed with the national register before you pay anything.</p>
+        <p style="margin:0">Three checks before registering: (1) the register is the official one maintained by the authority named above, (2) the contract is with a licensed scheme, not with an intermediary claiming to be one, (3) the identifier you receive matches the format the marketplace asks for.</p>
+      </div>
+    )}
+
     {country.notes && country.notes.length > 0 && (
       <section style="padding-bottom:0">
         <h2>Local details sellers get wrong</h2>
@@ -132,6 +139,16 @@ const jsonLd = [
       <p>
         <a class="btn btn-primary" href={`${b}checker/?c=${country.code}`}>Check my obligations in {country.name} →</a>
       </p>
+    </section>
+
+    <section style="padding-bottom:0">
+      <h2>Related</h2>
+      <div class="chips">
+        <a class="chip" href={`${b}epr/numbers/`}>EPR number formats</a>
+        <a class="chip" href={`${b}guides/weee-registration/`}>WEEE by country</a>
+        <a class="chip" href={`${b}guides/lucid-registration/`}>LUCID step by step</a>
+        <a class="chip" href={`${b}guides/eu-compliance-deadlines-2027/`}>2027 deadlines</a>
+      </div>
     </section>
 
     <section style="padding-bottom:0">
