@@ -45,7 +45,7 @@ export const RAILS: Rail[] = [
   },
   {
     id: 'ru',
-    label: 'Карта РФ / СБП',
+    label: 'Карта РФ / СБП · Russian cards',
     hint: 'ЮKassa, CloudPayments или Boosty. Для покупателей из России и СНГ.',
     enabled: false,
     url: '',
