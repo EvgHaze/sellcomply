@@ -1,0 +1,131 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const steps = [
+  {
+    t: 'Treat yourself as a non-EU manufacturer',
+    d: 'Brexit removed the UK from the EU product-safety regime. If you manufacture or own the brand in the UK and ship to an EU consumer, you are a manufacturer established outside the Union for GPSR purposes — so Article 16 applies in full.',
+  },
+  {
+    t: 'Appoint an EU responsible person',
+    d: 'An importer, an authorised representative under a written mandate, or a fulfilment service provider established in the EU. The mandate should reference Article 4(3) of Regulation (EU) 2019/1020 and the GPSR tasks. UK addresses are not accepted.',
+  },
+  {
+    t: 'Register for EPR in each EU market you ship to',
+    d: 'Packaging first, then WEEE and batteries where they apply. The UK packaging EPR (pEPR) that you may already be registered for is a separate regime and does nothing for Germany, France or Italy.',
+  },
+  {
+    t: 'Label for the destination market',
+    d: 'Manufacturer, EU responsible person, product identification and warnings in the language of the country of sale. English is accepted in Ireland and Malta; not in Germany, France, Italy or Spain.',
+  },
+  {
+    t: 'Submit per country to each marketplace',
+    d: 'Amazon, eBay, Etsy and OTTO validate separately, country by country. A German LUCID number will not pass the French field.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I need an EU responsible person if I ship from a UK warehouse?',
+    a: 'Yes. The test is where the manufacturer is established, not where the stock sits. A UK-established brand shipping to EU consumers needs an EU-established responsible person.',
+  },
+  {
+    q: 'Does my UK packaging EPR registration cover the EU?',
+    a: 'No. The UK extended producer responsibility for packaging is a domestic regime. Each EU member state has its own register and its own identifier, and marketplaces check the local one.',
+  },
+  {
+    q: 'What about Northern Ireland?',
+    a: 'Northern Ireland follows EU product rules for goods placed on its market under the Windsor Framework. Treat Northern Ireland as EU scope for product compliance, and check the specific arrangements for your category before assuming otherwise.',
+  },
+  {
+    q: 'Is VAT the same question?',
+    a: 'No. VAT and OSS/IOSS are a tax matter handled separately from product compliance. Most sellers use a fiscal representative or an OSS registration; that does not satisfy GPSR or EPR.',
+  },
+];
+---
+<Base
+  title="Selling from the UK into the EU — the compliance stack"
+  description="UK sellers shipping to the EU need an EU responsible person, per-country EPR registrations and local-language labels. The order of work, and what UK registrations do not cover."
+  path="/guides/selling-from-uk/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'Selling from the UK into the EU', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>From the UK
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">UK → EU · 6 min read</span>
+      <h1>Selling from the UK into the EU</h1>
+      <p>
+        UK sellers are the largest group that gets caught by the GPSR, because the UK regime and the EU regime
+        look similar and cover none of the same obligations. Here is the stack, in order.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p>
+        <strong>The trap:</strong> a UK company with a UK packaging registration, a UK warehouse and an Amazon UK
+        account, shipping to Germany. The UK registration is irrelevant, the warehouse is not an EU establishment,
+        and there is no responsible person. That is three failures before the first parcel.
+      </p>
+    </div>
+
+    <div class="steps" style="margin:26px 0">
+      {steps.map((s) => (
+        <div class="step"><div><strong>{s.t}</strong><br /><span style="color:var(--muted);font-size:.95rem">{s.d}</span></div></div>
+      ))}
+    </div>
+
+    <h2>UK and EU are two different stacks</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Obligation</th><th>UK</th><th>EU</th></tr></thead>
+        <tbody>
+          <tr><td>Product safety</td><td>UKCA / CE recognition, General Product Safety Regulations 2005</td><td>GPSR (EU) 2023/988, CE where applicable</td></tr>
+          <tr><td>Responsible person</td><td>UK responsible person for some categories</td><td>EU responsible person, Article 16</td></tr>
+          <tr><td>Packaging EPR</td><td>pEPR, registered with the environmental regulator</td><td>National register per member state (LUCID, IDU, CONAI…)</td></tr>
+          <tr><td>Electricals</td><td>UK WEEE</td><td>National WEEE register per member state</td></tr>
+          <tr><td>Batteries</td><td>UK battery obligations</td><td>Battery Regulation (EU) 2023/1542 plus national schemes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What it costs</h2>
+    <p>
+      For a UK brand entering one EU market with one product: the responsible-person mandate (€200–600 a year),
+      one packaging scheme contribution (€50–600), and the labels. Add WEEE and batteries if the product needs
+      them. The <a href={`${b}guides/eu-compliance-cost/`}>cost breakdown</a> has the ranges.
+    </p>
+
+    <p style="margin-top:22px"><a class="btn btn-primary" href={`${b}checker/`}>Check my UK → EU obligations →</a></p>
+
+    <h2 style="margin-top:30px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Based on Regulation (EU) 2023/988, the UK General Product Safety Regulations 2005 and the UK pEPR regime,
+      checked 8 December 2026. Not legal or tax advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
