@@ -1,0 +1,113 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'Does the GPSR apply to handmade items on Etsy?',
+    a: 'Yes. Handmade is not an exemption. The regulation covers consumer products placed on the EU market, including handmade, vintage and second-hand goods, with a few narrow carve-outs. The obligations scale with the product, not with how it was made.',
+  },
+  {
+    q: 'What does Etsy require from me?',
+    a: 'Etsy collects manufacturer and responsible-person information for listings sold into the EU, mirroring Article 19 of the GPSR. The field is not a substitute for the label on the parcel, and it is not an EPR registration.',
+  },
+  {
+    q: 'Do I need EPR registration if I sell only a few items?',
+    a: 'Most schemes apply a minimum fee rather than a small-seller exemption, so a handful of sales a year can still trigger a registration and an annual contribution. The de minimis bands differ by country.',
+  },
+  {
+    q: 'I am in the EU and sell only domestically. What changes?',
+    a: 'You are already the producer in your own market, so the packaging registration is the one you need — and the responsible person requirement is satisfied by your own establishment. Selling into a second member state adds a second registration.',
+  },
+];
+---
+<Base
+  title="GPSR and EPR for Etsy sellers in the EU"
+  description="What Etsy sellers need to sell into the EU: responsible person for non-EU sellers, packaging and textile EPR, labels and listing information, without the enterprise jargon."
+  path="/guides/etsy-eu-compliance/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'GPSR and EPR for Etsy sellers', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>Etsy
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Etsy · 5 min read</span>
+      <h1>Etsy sellers and the EU rules nobody explains</h1>
+      <p>
+        The compliance industry writes for brands with a legal department. Etsy sellers get the same obligations
+        with none of the translation. Here is the short version.
+      </p>
+    </div>
+
+    <div class="grid grid-2" style="margin:24px 0">
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">If you are in the EU</h3>
+        <ul style="margin-bottom:0;font-size:.93rem">
+          <li>You are the producer in your own country — register for packaging EPR there.</li>
+          <li>Selling into another member state adds that country’s registration.</li>
+          <li>Textiles, candles, cosmetics and toys have sector rules on top.</li>
+        </ul>
+      </div>
+      <div class="card" style="box-shadow:none">
+        <h3 style="font-size:1rem">If you are outside the EU</h3>
+        <ul style="margin-bottom:0;font-size:.93rem">
+          <li>You need an EU-established responsible person before the first sale.</li>
+          <li>You are the producer for packaging in every market you ship to.</li>
+          <li>Your listing must carry the four Article 19 elements.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>The four listing elements</h2>
+    <ol>
+      <li>Your name or brand, postal address and email.</li>
+      <li>The EU responsible person’s name, postal address and email — if you are outside the EU.</li>
+      <li>Enough to identify the product: a photo, the type, the model or batch.</li>
+      <li>Any warning or safety information, in the language of the country of sale.</li>
+    </ol>
+
+    <h2>What it costs a small shop</h2>
+    <p>
+      One EU market, one product type: the packaging scheme contribution (often the minimum band, €50–250 a year),
+      plus the responsible person (€200–600) if you are outside the EU. Add a textile or WEEE registration if the
+      product needs one. That is the whole bill — the expensive part is doing it twice because the order was wrong.
+    </p>
+
+    <h2>The three mistakes that cost the most</h2>
+    <ul>
+      <li><strong>Registering before appointing the responsible person.</strong> The registration gets attached to the wrong entity and has to be redone.</li>
+      <li><strong>Assuming “handmade” means exempt.</strong> It does not.</li>
+      <li><strong>Ignoring the language rule.</strong> English warnings on a German listing fail Article 19(d).</li>
+    </ul>
+
+    <p style="margin-top:22px"><a class="btn btn-primary" href={`${b}checker/`}>Check my shop’s obligations →</a></p>
+
+    <h2 style="margin-top:30px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Based on Regulation (EU) 2023/988 and the national EPR regimes, checked 8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

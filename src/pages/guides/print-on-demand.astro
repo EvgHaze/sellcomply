@@ -1,0 +1,119 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'Who is the producer when Printful or Printify ships my order?',
+    a: 'In most member states the producer is the party that first places the packaged product on the market under its own brand — that is normally you, the seller, even when the printing and shipping are done by a fulfilment partner. Some providers offer EPR registration or take over part of the obligation; check what yours actually covers in writing.',
+  },
+  {
+    q: 'Does the POD provider being in the EU remove my obligation?',
+    a: 'Not automatically. A European production partner may hold its own registrations for its operations, but that does not make it the producer of your branded product in every scheme. Ask for the registration number and the legal entity it belongs to, and check whether it matches your listings.',
+  },
+  {
+    q: 'Do I need a responsible person if I am outside the EU?',
+    a: 'Yes. GPSR Article 16 applies to any consumer product placed on the EU market, including print-on-demand apparel and accessories. A US or UK seller needs an EU-established responsible person before the first sale.',
+  },
+  {
+    q: 'Which registrations does apparel trigger?',
+    a: 'Packaging in every market. Textile EPR where a scheme is live — France (Refashion), the Netherlands and Spain — for clothing and household textiles. Shoes can sit under a different scheme than garments in France.',
+  },
+];
+---
+<Base
+  title="EPR and GPSR for print-on-demand sellers"
+  description="Who the producer is when Printful or Printify prints and ships, which registrations apparel triggers, and why a European production partner does not always cover you."
+  path="/guides/print-on-demand/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EPR and GPSR for print-on-demand sellers', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>Print on demand
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">POD · 6 min read</span>
+      <h1>Print on demand: who is the producer?</h1>
+      <p>
+        The most common assumption in POD is that the production partner handles compliance because it ships the
+        parcel. Sometimes that is true. Often it is not, and the difference is a blocked listing.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p>
+        The test is not “who printed it”. It is “who placed the packaged product on the market under whose brand”.
+        If the answer is your brand, you are the producer — even if you never touch the goods.
+      </p>
+    </div>
+
+    <h2>The three questions to ask your provider</h2>
+    <ol>
+      <li><strong>Who is the producer of record for my branded product in each country?</strong> Get an answer in writing, not a help-centre article.</li>
+      <li><strong>Which registration number covers my orders, and under which legal entity?</strong> A number that belongs to your provider does not satisfy the marketplace when it asks for yours.</li>
+      <li><strong>What happens if Amazon or the scheme asks me for a number?</strong> If the answer is “we will provide it”, get the format and the timeline.</li>
+    </ol>
+
+    <h2>What apparel triggers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Obligation</th><th>When it applies</th><th>What you do</th></tr></thead>
+        <tbody>
+          <tr><td>Packaging EPR</td><td>Every market you sell to</td><td>Register with the national scheme and license volumes — often the mailer and the inner bag</td></tr>
+          <tr><td>Textile EPR</td><td>France, Netherlands, Spain (rolling out)</td><td>Register with the textile scheme, pay per unit or per tonne</td></tr>
+          <tr><td>GPSR</td><td>Every consumer product</td><td>Responsible person if you are outside the EU, plus the four listing elements</td></tr>
+          <tr><td>Fibre labelling</td><td>Textile products</td><td>Composition stated on the label per Regulation (EU) 1007/2011</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Why “my provider is in the EU” is not an answer</h2>
+    <p>
+      A European production partner is an economic operator, and it may hold its own registrations for its own
+      operations. That is not the same as being the responsible person for your product, and it is not the same as
+      being the producer of your branded goods under every national EPR law. When a marketplace asks for a number,
+      it asks for the one attached to the seller account.
+    </p>
+    <p>
+      The practical approach: ask for the registration evidence in writing, check that the legal entity matches your
+      listings, and if it does not, register yourself or move the obligation contractually.
+    </p>
+
+    <h2>Cost expectations</h2>
+    <p>
+      For a POD seller in three EU markets with apparel: packaging registrations in three countries (€150–900 a
+      year at small volumes), textile registration where required (€50–500), and the responsible person if you are
+      outside the EU (€200–600). The <a href={`${b}guides/eu-compliance-cost/`}>cost breakdown</a> has the detail.
+    </p>
+
+    <p style="margin-top:22px"><a class="btn btn-primary" href={`${b}checker/`}>Check my POD obligations →</a></p>
+
+    <h2 style="margin-top:30px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Based on the PPWR, the GPSR and the national EPR regimes, checked 8 December 2026. Provider policies change;
+      confirm the current arrangement with your production partner in writing. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
