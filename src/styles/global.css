@@ -98,8 +98,14 @@ small { font-size: 0.85rem; }
 .nav a.cta:hover { background: var(--accent-ink); color: #fff; }
 
 @media (max-width: 860px) {
-  .nav a:not(.cta) { display: none; }
-  .header-inner { height: 58px; }
+  .header-inner { height: auto; flex-wrap: wrap; padding: 10px 0 8px; gap: 10px; }
+  .nav {
+    width: 100%; margin-left: 0; overflow-x: auto; flex-wrap: nowrap;
+    padding-bottom: 2px; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; font-size: .86rem; padding: 6px 9px; }
+  .nav a.cta { margin-left: 0; }
 }
 
 /* ---------- announcement ---------- */
