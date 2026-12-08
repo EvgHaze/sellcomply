@@ -3,6 +3,9 @@ import { BASE } from '../lib/base';
 import Base from '../layouts/Base.astro';
 import { PRICE } from '../lib/payments';
 import { LANGS } from '../data/languages';
+import { countryByCode } from '../data/countries';
+
+const de = countryByCode('DE')!;
 
 const b = BASE;
 
@@ -112,6 +115,22 @@ const faqs = [
               <p style="margin:0">{i.body}</p>
             </div>
           ))}
+        </div>
+
+        <h2 style="margin-top:38px">Preview — the Germany section</h2>
+        <div class="card" style="background:var(--bg-soft)">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline">
+            <h3 style="margin:0;font-size:1.05rem">Germany · Deutschland</h3>
+            <span class="tag">checked 8 December 2026</span>
+          </div>
+          <p style="margin:10px 0 14px;font-size:.94rem">{de.summary}</p>
+          <dl class="kv" style="font-size:.9rem;margin:0">
+            <dt>Packaging</dt><dd>{de.packaging.register} · {de.packaging.idLabel}</dd>
+            <dt>WEEE</dt><dd>{de.weee.register} · {de.weee.idLabel}</dd>
+            <dt>Batteries</dt><dd>{de.batteries.register} · {de.batteries.idLabel}</dd>
+            <dt>Watch out</dt><dd>{de.packaging.notes}</dd>
+          </dl>
+          <p style="margin:14px 0 0;font-size:.86rem;color:var(--muted)">The full pack repeats this for 27 markets, plus the order of work for each one.</p>
         </div>
 
         <h2 style="margin-top:38px">What the alternatives cost</h2>
