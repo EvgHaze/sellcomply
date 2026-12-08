@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const groups = [
+  ['Entity and responsible person', '5 items', 'Who the producer is, the EU responsible person, the mandate, the label, the Safety Business Gateway.'],
+  ['Registrations per market', '6 items', 'Packaging, WEEE, batteries, textiles — the register entry and the scheme contract are two different things.'],
+  ['Labels and listing', '6 items', 'The Art. 16(3) label, the Art. 19 block, the translation, the sorting marks, CE.'],
+  ['Documents', '5 items', 'Risk assessment, technical file, traceability, declaration of conformity, recall procedure.'],
+  ['Marketplaces', '5 items', 'Per-country submission, certificates, the declaration calendar, the review date.'],
+];
+---
+<Base
+  title="EU seller compliance checklist (free PDF)"
+  description="26 items in the order that avoids paying twice: responsible person, EPR registrations, labels, documents and marketplace submission. Free printable PDF."
+  path="/checklist/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'DigitalDocument', name: 'EU seller compliance checklist', fileFormat: 'application/pdf', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EU seller compliance checklist', dateModified: SITE.lastVerified },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Checklist</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Free PDF · no email required</span>
+      <h1>The EU seller compliance checklist</h1>
+      <p>
+        Twenty-six items, in the order that avoids paying twice. Print it, work down it, and keep it with the
+        technical file. It is the same sequence the checker uses, on one page.
+      </p>
+    </div>
+
+    <div class="card" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:32px">
+      <div>
+        <h3 style="margin:0 0 4px">eu-compliance-checklist.pdf</h3>
+        <p style="margin:0;color:var(--muted);font-size:.9rem">1 page · 76 KB · checked 8 December 2026</p>
+      </div>
+      <a class="btn btn-primary" href={`${b}eu-compliance-checklist.pdf`} target="_blank" rel="noopener">Download the PDF</a>
+    </div>
+
+    <h2>What is on it</h2>
+    <div class="grid" style="gap:12px">
+      {groups.map(([t, n, d]) => (
+        <div class="obligation">
+          <h4 style="justify-content:space-between"><span>{t}</span><span class="tag">{n}</span></h4>
+          <p style="margin:0">{d}</p>
+        </div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:34px">Why the order matters</h2>
+    <p>
+      The most expensive mistake is registering for packaging before the entity question is settled. If you are
+      outside the EU and there is no responsible person on the product, the registration is valid and the listing
+      still fails — and the registration may then be attached to the wrong company.
+    </p>
+    <p>
+      The checklist is deliberately ordered: entity, then registrations, then labels, then documents, then the
+      marketplace forms.
+    </p>
+
+    <div class="callout">
+      <p>
+        Want the country-specific version — which register, which identifier, which declaration window?
+        Run the <a href={`${b}checker/`}>free checker</a>; it produces the same list for your product and markets.
+      </p>
+    </div>
+
+    <p class="disclaimer">
+      Free to share with clients and colleagues. Not legal advice. Last review: 8 December 2026.
+    </p>
+  </div>
+</Base>

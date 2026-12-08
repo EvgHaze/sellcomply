@@ -4,10 +4,10 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome')
     pg = b.new_page()
-    pg.goto('file:///Users/ksq/Downloads/Money/scripts/pack/out/sample.html')
-    pg.pdf(path='/Users/ksq/Downloads/Money/public/sellcomply-sample.pdf', format='A4', print_background=True,
+    pg.goto('file:///Users/ksq/Downloads/Money/scripts/pack/out/checklist.html')
+    pg.pdf(path='/Users/ksq/Downloads/Money/public/eu-compliance-checklist.pdf', format='A4', print_background=True,
            display_header_footer=True,
            header_template='<div></div>',
-           footer_template='<div style="font-family:Helvetica,Arial;font-size:7pt;color:#8494a7;width:100%;padding:0 16mm;display:flex;justify-content:space-between;"><span>SellComply — free sample of the EU Compliance Pack</span><span class="pageNumber"></span></div>',
+           footer_template='<div style="font-family:Helvetica,Arial;font-size:7pt;color:#8494a7;width:100%;padding:0 16mm;display:flex;justify-content:space-between;"><span>SellComply — EU seller compliance checklist</span><span class="pageNumber"></span></div>',
            margin={'top':'16mm','bottom':'18mm','left':'16mm','right':'16mm'})
     b.close()
