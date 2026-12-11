@@ -1,0 +1,167 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'Is this template legally sufficient?',
+    a: 'It contains the clauses an authority will look for — the appointment, the delegated tasks under Article 4(3) of Regulation (EU) 2019/1020, the documentation hand-over, and the term. Whether it is sufficient for your case depends on the member state and on the provider; have it reviewed before signing.',
+  },
+  {
+    q: 'Who signs it?',
+    a: 'Someone authorised to bind the manufacturer, and the responsible person. Both legal entities, both signatures, both dates. A document signed by an employee without authority is the kind of detail that surfaces in an enforcement case.',
+  },
+  {
+    q: 'Does a mandate alone satisfy Article 16?',
+    a: 'No. The responsible person must actually be able to perform the tasks: hold the technical file, answer an authority, act on a risk. The mandate is the evidence of the appointment, not a substitute for the work.',
+  },
+  {
+    q: 'Can the mandate cover several brands?',
+    a: 'Yes, if Annex A lists them. Authorities compare the annex with what they find on the market, so add new brands before selling them, not after.',
+  },
+];
+---
+<Base
+  title="EU responsible person mandate — free template"
+  description="A copy-paste mandate for appointing an EU responsible person under GPSR Article 16, with the Article 4(3) tasks, documentation hand-over and termination clauses."
+  path="/templates/responsible-person-mandate/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EU responsible person mandate template', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}gpsr/responsible-person/`}>Responsible person</a><span>/</span>Template</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Free template · copy and adapt</span>
+      <h1>Responsible person mandate</h1>
+      <p>
+        The appointment document under Article 16 of the GPSR. Replace every bracket, keep the clause structure, and
+        attach Annex A with the products. The editable DOCX is in the compliance pack; the text below is free.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p>
+        A mandate without the technical file behind it is a name on a form. Before signing, make sure the provider
+        will actually hold the documentation and answer an authority in the required language.
+      </p>
+    </div>
+
+    <article class="card" style="line-height:1.65">
+      <h2 style="margin-top:0;font-size:1.2rem">EU Responsible Person Mandate</h2>
+      <p><em>Appointment under Article 16 of Regulation (EU) 2023/988 and Article 4(3) of Regulation (EU) 2019/1020</em></p>
+
+      <h3>1. Parties</h3>
+      <p>
+        <strong>[MANUFACTURER LEGAL NAME]</strong>, registered at [ADDRESS], company number [NUMBER], represented by
+        [NAME, POSITION] (“the Manufacturer”); and<br />
+        <strong>[RESPONSIBLE PERSON LEGAL NAME]</strong>, registered at [ADDRESS IN THE EU], company number [NUMBER],
+        represented by [NAME, POSITION] (“the Responsible Person”).
+      </p>
+
+      <h3>2. Background</h3>
+      <p>
+        The Manufacturer places consumer products on the market of the European Union. Regulation (EU) 2023/988 (the
+        General Product Safety Regulation, “GPSR”) applies from 13 December 2024 and provides in Article 16(1) that a
+        product may not be placed on the market unless an economic operator established in the Union is responsible
+        for the tasks set out in Article 4(3) of Regulation (EU) 2019/1020. The Manufacturer is not established in
+        the Union and appoints the Responsible Person on the terms below.
+      </p>
+
+      <h3>3. Appointment</h3>
+      <p>
+        The Manufacturer appoints the Responsible Person, and the Responsible Person accepts the appointment, as the
+        economic operator responsible for the products listed in Annex A for the purposes of Article 16 of the GPSR.
+      </p>
+
+      <h3>4. Tasks of the Responsible Person</h3>
+      <ol>
+        <li>Hold, or have access to, the technical documentation referred to in Article 9(2) of the GPSR and, where applicable, the EU declaration of conformity.</li>
+        <li>Verify, regularly and at least once every twelve months, that the product complies with the technical documentation and with Article 9(5), (6) and (7) of the GPSR, and keep evidence of those checks.</li>
+        <li>Provide market surveillance authorities, on reasoned request, with all information and documentation necessary to demonstrate conformity, in a language those authorities can understand.</li>
+        <li>Cooperate with market surveillance authorities on any action to eliminate or mitigate the risks posed by the product.</li>
+        <li>Where the product presents a risk, inform the Manufacturer without delay and support the withdrawal or recall.</li>
+        <li>Act as the single point of contact for the authorities in relation to the products listed in Annex A.</li>
+      </ol>
+
+      <h3>5. Obligations of the Manufacturer</h3>
+      <ol>
+        <li>Provide the Responsible Person with the complete technical file before the first product is placed on the market, and update it whenever the product changes.</li>
+        <li>Keep the Responsible Person informed of any change to the brand, the product range, the manufacturing site or the applicable standards.</li>
+        <li>Maintain the risk assessment required by Article 9 of the GPSR and share it with the Responsible Person.</li>
+        <li>Notify the Responsible Person immediately of any accident, complaint or authority enquiry relating to the products.</li>
+        <li>Keep the traceability information required by Article 10 of the GPSR for ten years.</li>
+      </ol>
+
+      <h3>6. Costs and duration</h3>
+      <p>
+        The annual fee is [AMOUNT] EUR, payable [annually in advance]. The appointment takes effect on [DATE] and
+        continues until terminated by either party with [30] days written notice. Termination does not affect
+        products already placed on the market; the Responsible Person keeps the file for a further period of twelve
+        months so that an authority enquiry can still be answered.
+      </p>
+
+      <h3>7. Liability and governing law</h3>
+      <p>
+        Each party is responsible for its own acts and omissions. The Responsible Person is not liable for defects in
+        the product or for information withheld by the Manufacturer. This mandate is governed by the law of [MEMBER
+        STATE] and the courts of [CITY] have jurisdiction.
+      </p>
+
+      <h3>8. Signatures</h3>
+      <p>
+        For the Manufacturer: [NAME], [POSITION], [DATE], [SIGNATURE]<br />
+        For the Responsible Person: [NAME], [POSITION], [DATE], [SIGNATURE]
+      </p>
+
+      <h3>Annex A — Products covered</h3>
+      <p>
+        List every brand, product family and model. An authority will compare this list with the products it finds on
+        the market.
+      </p>
+      <div class="table-wrap" style="margin:10px 0 0">
+        <table>
+          <thead><tr><th>Brand</th><th>Product family</th><th>Models / identifiers</th><th>Standards applied</th></tr></thead>
+          <tbody>
+            <tr><td>[BRAND]</td><td>[e.g. wireless earbuds]</td><td>[X1, X2]</td><td>[EN 62368-1, EN 55032]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <div class="card" style="margin-top:22px;background:var(--bg-tint);border-color:#cfe7e1">
+      <h3 style="margin-bottom:8px">The editable version, with the rest of the paperwork</h3>
+      <p style="margin-bottom:14px">
+        The pack adds this mandate as DOCX and PDF, the Article 9 risk assessment with two worked examples, the label
+        sheets, the marketplace submission text and the declaration of conformity starter.
+      </p>
+      <a class="btn btn-primary" href={`${b}pack/`}>See the pack — €39 →</a>
+    </div>
+
+    <h2 style="margin-top:32px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Template, not legal advice. Have it reviewed under the law of the member state where the responsible person is
+      established. Checked 8 December 2026.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

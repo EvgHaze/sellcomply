@@ -1,0 +1,120 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'How long should the risk assessment be?',
+    a: 'One page is enough if it identifies the hazards, the population at risk, the mitigation and the evidence. Authorities look for reasoning, not length. Five pages of boilerplate with no hazard analysis is worse than one honest page.',
+  },
+  {
+    q: 'Who signs it?',
+    a: 'The manufacturer, with a name, position and date. It forms part of the technical documentation kept for ten years under Article 10 of the GPSR.',
+  },
+  {
+    q: 'Do I need a new assessment for each colour or size?',
+    a: 'Not necessarily. Assess by product family, where the hazards are the same. If a variant changes materials, power source or detachable parts, it needs its own line — or its own assessment.',
+  },
+];
+---
+<Base
+  title="GPSR risk assessment — free template"
+  description="The Article 9 internal risk analysis as a table: hazards, scenarios, severity, likelihood, mitigation and evidence. With a worked example for electronics."
+  path="/templates/gpsr-risk-assessment/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'GPSR risk assessment template', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}gpsr/`}>GPSR</a><span>/</span>Risk assessment</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Free template</span>
+      <h1>Risk assessment under Article 9</h1>
+      <p>
+        The GPSR asks manufacturers for an internal risk analysis before a product is placed on the market. It does
+        not prescribe a form — but it does expect hazards, scenarios, mitigation and evidence. This is the table we
+        use, plus a worked example.
+      </p>
+    </div>
+
+    <h2>1. Product and scope</h2>
+    <div class="card">
+      <dl class="kv">
+        <dt>Product</dt><dd>[PRODUCT NAME]</dd>
+        <dt>Model / batch</dt><dd>[MODEL] · [BATCH]</dd>
+        <dt>Intended use</dt><dd>[WHO USES IT, WHERE, HOW]</dd>
+        <dt>Vulnerable users</dt><dd>[CHILDREN, ELDERLY, IMPAIRED MOBILITY]</dd>
+        <dt>Power source</dt><dd>[MAINS / BATTERY / NONE]</dd>
+        <dt>Assessor / date</dt><dd>[NAME] · [DATE] · version [1.0]</dd>
+      </dl>
+    </div>
+
+    <h2>2. Applicable rules</h2>
+    <ul>
+      <li>GPSR (EU) 2023/988, Article 5 (general safety requirement) and Article 9 (risk analysis).</li>
+      <li>Sector legislation, where applicable: [e.g. Radio Equipment Directive 2014/53/EU, RoHS 2011/65/EU].</li>
+      <li>Harmonised standards applied: [numbers and titles].</li>
+    </ul>
+
+    <h2>3. Hazard table</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Hazard</th><th>Foreseeable scenario</th><th>Severity</th><th>Likelihood</th><th>Risk</th><th>Mitigation / evidence</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Choking</td><td>Small parts detach in use; a child under 3 puts them in the mouth</td><td>High</td><td>Medium</td><td>High</td><td>Pull test per EN 71-1; age warning on pack and listing</td></tr>
+          <tr><td>Battery ingestion</td><td>Button cell accessible through the battery door</td><td>High</td><td>Low</td><td>High</td><td>Screw-fixed door; warning in every destination language</td></tr>
+          <tr><td>Heat / fire</td><td>Charging with a non-compliant adapter</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Charging circuit per EN 62368-1; instructions</td></tr>
+          <tr><td>Electric shock</td><td>Damage to the connector</td><td>High</td><td>Low</td><td>Medium</td><td>Insulation and creepage distances per EN 62368-1</td></tr>
+          <tr><td>Chemical</td><td>Restricted substance in the housing</td><td>Medium</td><td>Low</td><td>Low</td><td>RoHS test report from the supplier</td></tr>
+          <tr><td>[YOUR HAZARD]</td><td>[SCENARIO]</td><td>[S/M/L]</td><td>[S/M/L]</td><td>[S/M/L]</td><td>[TEST, STANDARD, DESIGN CHANGE]</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Conclusion and review</h2>
+    <div class="card">
+      <p>
+        With the mitigations above applied and documented, the product meets the general safety requirement of
+        Article 5. Residual risks are communicated in the instructions and on the label in the language of each
+        member state where the product is offered.
+      </p>
+      <p style="margin:0">
+        Review this assessment whenever the design, the supplier, the materials or the destination markets change,
+        and at least once every twelve months. Keep the signed version with the technical file for ten years.
+      </p>
+    </div>
+
+    <div class="callout">
+      <p>
+        The pack adds this template as an editable DOCX with two worked examples — a wireless earbud and a textile
+        accessory — plus the label sheets and the mandate.
+      </p>
+      <p style="margin-bottom:0"><a class="btn btn-primary" href={`${b}pack/`}>See the pack — €39 →</a></p>
+    </div>
+
+    <h2>Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">Template, not legal advice. Checked 8 December 2026.</p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
