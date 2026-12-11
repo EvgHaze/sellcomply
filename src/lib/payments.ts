@@ -39,7 +39,7 @@ export const RAILS: Rail[] = [
     hint: 'Direct transfer to the wallet below, or a hosted invoice once a processor is connected. Send the equivalent of €39 and email the transaction hash.',
     enabled: true,
     url: '',
-    address: '0x047F07360b4F7cfCC3c6ce2e16F18978Aa03Bbc6',
+    address: EVM,
     network: 'Ethereum / EVM',
     icon: 'crypto',
   },
@@ -54,7 +54,7 @@ export const RAILS: Rail[] = [
 ];
 
 /** Wallet addresses for direct settlement, per asset. */
-const EVM = '0x047F07360b4F7cfCC3c6ce2e16F18978Aa03Bbc6';
+const EVM = '0x8267731a39aEf03490b95Fe3d0a0A2EF88760b70';
 
 export const WALLETS = [
   { asset: 'ETH', network: 'Ethereum mainnet', address: EVM },
