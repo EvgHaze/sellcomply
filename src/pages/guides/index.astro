@@ -97,6 +97,13 @@ const guides = [
       <h1>Guides</h1>
       <p>Short, specific, and written for someone who has to ship this week — not for a legal team.</p>
     </div>
+    <a class="card card-link" href={`${b}guides/eu-packaging-epr-complete-guide/`} style="margin-bottom:24px;border-color:var(--ink)">
+      <span class="tag tag-ok">Start here</span>
+      <h2 style="font-size:1.4rem;margin:10px 0 6px">EU packaging EPR: the complete guide for non-EU sellers</h2>
+      <p style="margin:0;color:var(--muted)">The whole picture in one page: who the producer is, all 27 registers, costs, the order of work and how marketplaces enforce it.</p>
+      <span class="go">Read the guide →</span>
+    </a>
+
     <div class="grid" style="gap:14px;margin-bottom:40px">
       {guides.map((g) => (
         <a class="card card-link" href={`${b}guides/${g.slug}/`}>

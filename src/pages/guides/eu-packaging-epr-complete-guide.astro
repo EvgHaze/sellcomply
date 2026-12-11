@@ -1,0 +1,236 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { COUNTRIES } from '../../data/countries';
+
+const b = import.meta.env.BASE_URL;
+const rows = COUNTRIES.map((c) => ({
+  name: c.name,
+  slug: c.slug,
+  flag: c.flag,
+  register: c.packaging.register ?? '—',
+  id: c.packaging.idLabel ?? '—',
+  tier: c.tier,
+}));
+
+const faqs = [
+  {
+    q: 'What is the difference between registering and being compliant?',
+    a: 'Registration gives you a number in a national register. Compliance needs a contract with a collection scheme for the volumes you place on the market, plus the annual declaration. The number is the evidence; the contract and the declaration are the substance.',
+  },
+  {
+    q: 'Is there an EU-wide registration?',
+    a: 'No. The PPWR harmonised the obligation, not the register. Each member state runs its own, issues its own identifier and collects its own contribution. A German number has no effect in France.',
+  },
+  {
+    q: 'Who is the producer when I sell through a marketplace?',
+    a: 'You are, if you are the party that first places the packaged product on the market under your brand. The marketplace is an intermediary with its own verification duties, not the producer of your goods.',
+  },
+  {
+    q: 'What happens if I ignore it?',
+    a: 'The marketplace usually acts first: the listing is blocked or removed when the EPR number is missing or invalid. National authorities can follow with fines, and in the worst case an order to withdraw stock.',
+  },
+  {
+    q: 'How long does it take to get registered?',
+    a: 'Days in Germany and Poland; up to twelve weeks in a few states, which is the maximum the PPWR sets for a registration decision. Start before you need the number, not after a listing is blocked.',
+  },
+];
+---
+<Base
+  title="EU packaging EPR: the complete guide for non-EU sellers"
+  description="Everything in one place: who the producer is, the 27 registers and identifier formats, what it costs, the order of work and how marketplaces enforce it in 2027."
+  path="/guides/eu-packaging-epr-complete-guide/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EU packaging EPR: the complete guide for non-EU sellers', datePublished: '2026-12-08', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: SITE.url + '/guides/' },
+      { '@type': 'ListItem', position: 3, name: 'Packaging EPR guide', item: SITE.url + '/guides/eu-packaging-epr-complete-guide/' },
+    ] },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href={b}>Home</a><span>/</span><a href={`${b}guides/`}>Guides</a><span>/</span>Packaging EPR
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Pillar guide · updated 8 December 2026</span>
+      <h1>EU packaging EPR: the complete guide for non-EU sellers</h1>
+      <p>
+        Packaging is the obligation that catches every seller, in every member state, regardless of what the product
+        is. This is the whole picture: who the producer is, what each country requires, what it costs, and the order
+        that avoids paying twice.
+      </p>
+    </div>
+
+    <div class="toc">
+      <p>Contents</p>
+      <ul>
+        <li><a href="#what">1. What the obligation actually is</a></li>
+        <li><a href="#who">2. Who the producer is</a></li>
+        <li><a href="#registers">3. The 27 registers</a></li>
+        <li><a href="#cost">4. What it costs</a></li>
+        <li><a href="#order">5. The order of work</a></li>
+        <li><a href="#enforcement">6. How marketplaces enforce it</a></li>
+        <li><a href="#failures">7. The seven failure modes</a></li>
+        <li><a href="#timeline">8. The 2027–2028 timeline</a></li>
+        <li><a href="#faq">9. Questions</a></li>
+      </ul>
+    </div>
+
+    <h2 id="what">1. What the obligation actually is</h2>
+    <p>
+      Extended producer responsibility is not a tax and not a permit. It is a duty to finance the collection and
+      recycling of the packaging you put on a national market, and to prove that you do. In practice it breaks into
+      four separate acts, and sellers routinely complete only the first:
+    </p>
+    <ol>
+      <li><strong>Registration</strong> in the national producer register, which issues an identifier.</li>
+      <li><strong>A scheme contract</strong> with a licensed producer responsibility organisation for the volumes you will place on the market.</li>
+      <li><strong>An annual declaration</strong> reconciling the volumes actually placed, with an invoice that follows.</li>
+      <li><strong>Marketplace submission</strong> of the identifier, country by country and category by category.</li>
+    </ol>
+    <div class="callout">
+      <p>
+        The registration is usually free or nearly free. The money is in step two, and the penalty in step three.
+        That is why “I am registered” and “I am compliant” are different sentences.
+      </p>
+    </div>
+
+    <h2 id="who">2. Who the producer is</h2>
+    <p>
+      The producer is the party that first places the packaged product on the market of a member state. For distance
+      sales — the normal case for a non-EU seller — that means the seller, in the country of the consumer, even when
+      the parcel ships from a warehouse outside the EU.
+    </p>
+    <p>Three structures change the answer:</p>
+    <ul>
+      <li><strong>An EU importer who takes title.</strong> The importer becomes the producer, and its registration is the correct one.</li>
+      <li><strong>A marketplace fulfilment centre.</strong> Storing stock in an EU warehouse is treated as placing the product on that market, so the country of the warehouse matters, not only the country of the buyer.</li>
+      <li><strong>Print on demand.</strong> The production partner prints and ships, but the brand placing the product on the market is usually still the seller — <a href={`${b}guides/print-on-demand/`}>the POD guide has the details</a>.</li>
+    </ul>
+
+    <h2 id="registers">3. The 27 registers</h2>
+    <p>
+      Each member state has its own register and its own identifier format. A marketplace form validates the format
+      before it validates the registration, so copying a number between countries does not work.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Register / scheme</th><th>Identifier</th><th></th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td style="white-space:nowrap"><span class="flag">{r.flag}</span> <strong>{r.name}</strong></td>
+              <td style="font-size:.87rem">{r.register}</td>
+              <td style="font-size:.87rem">{r.id}</td>
+              <td><a href={`${b}epr/${r.slug}/`}>Page →</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:.88rem">
+      Entries marked as a summary on their country page should be confirmed on the national register before paying.
+      The machine-readable version of this table is <a href={`${b}open-data/`}>published as open data</a>.
+    </p>
+
+    <h2 id="cost">4. What it costs</h2>
+    <p>
+      Two components: the scheme contribution, which is volume- and material-based, and the administrative work, which
+      is your time or a consultant’s.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Item</th><th>Typical range</th><th>Driven by</th></tr></thead>
+        <tbody>
+          <tr><td>Packaging scheme contribution</td><td>€50–600 per country per year</td><td>Kilogrammes, material, recyclability</td></tr>
+          <tr><td>Register fee</td><td>€0–120 once</td><td>Most registers are free; a few charge a cost-based fee</td></tr>
+          <tr><td>Annual declaration</td><td>Included, or €100–300 via an agent</td><td>Number of countries and material lines</td></tr>
+          <tr><td>Labels and translations</td><td>€0–150 per language</td><td>Whether the standard blocks are enough</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      For a single product in a single market, budget €150–700 for year one. Each additional country adds a scheme
+      contribution; glass and composite materials cost materially more than paper and plastic.
+    </p>
+
+    <h2 id="order">5. The order of work</h2>
+    <div class="steps">
+      <div class="step"><div><strong>Settle the entity question.</strong> Who is the producer — you, an importer, or an EU entity. This decides whose name goes on every registration.</div></div>
+      <div class="step"><div><strong>Appoint the EU responsible person.</strong> A separate GPSR requirement, but it gates the marketplace submission. <a href={`${b}gpsr/responsible-person/`}>Options here</a>.</div></div>
+      <div class="step"><div><strong>Register in the first market.</strong> One country, one scheme, one number. Get the certificate.</div></div>
+      <div class="step"><div><strong>Sign with the scheme and declare volumes.</strong> This is where the fee appears.</div></div>
+      <div class="step"><div><strong>Label the packaging.</strong> National sorting marks where required, plus the GPSR label.</div></div>
+      <div class="step"><div><strong>Submit to each marketplace.</strong> Amazon, eBay, Etsy and OTTO validate separately.</div></div>
+    </div>
+
+    <h2 id="enforcement">6. How marketplaces enforce it</h2>
+    <p>
+      Since 12 August 2026 the PPWR requires marketplaces to obtain proof of producer registration before enabling a
+      listing. In practice the check is a form field per country and category, validated against a format, with a
+      manual case escalation when the lookup fails.
+    </p>
+    <p>
+      The consequence is asymmetric: an unregistered seller used to face a fine years later, and now faces a blocked
+      listing within days. That is why the compliance work moved from “when we grow” to “before launch”.
+    </p>
+
+    <h2 id="failures">7. The seven failure modes</h2>
+    <ol>
+      <li><strong>Registered, not licensed.</strong> A number with no scheme contract behind it.</li>
+      <li><strong>Registered under the wrong entity.</strong> A rebrand or a new company leaves the number attached to the old one.</li>
+      <li><strong>One country’s number in another country’s field.</strong> The format check rejects it immediately.</li>
+      <li><strong>Package-only thinking.</strong> Electricals and batteries are separate registers, and a sealed-in cell counts.</li>
+      <li><strong>Fulfilment-country blindness.</strong> Stock in Poland creates a Polish obligation, not only a German one.</li>
+      <li><strong>Missed declaration.</strong> The registration stays open, the declaration does not, and the scheme closes the account.</li>
+      <li><strong>No local-language warning.</strong> The listing survives the EPR check and fails the GPSR one.</li>
+    </ol>
+
+    <h2 id="timeline">8. The 2027–2028 timeline</h2>
+    <ul>
+      <li><strong>Q1 2027</strong> — previous-year declarations close in Germany, the Netherlands, Belgium, Austria and Poland.</li>
+      <li><strong>18 February 2027</strong> — battery passport applies to industrial, LMT and EV batteries.</li>
+      <li><strong>Spring 2027</strong> — packaging declarations and eco-modulated invoices in Italy, Spain, Portugal and France.</li>
+      <li><strong>12 August 2028</strong> — the PPWR harmonised EU sorting label replaces national marks; artwork needs re-cutting.</li>
+      <li><strong>2030</strong> — recyclability by design and recycled-content thresholds apply.</li>
+    </ul>
+    <p>
+      A <a href={`${b}eu-compliance-2027.ics`}>subscribable calendar</a> with these dates is available, and the
+      <a href={`${b}guides/eu-compliance-deadlines-2027/`}>deadlines page</a> explains what each one requires.
+    </p>
+
+    <div class="card" style="margin-top:26px;background:var(--bg-tint);border-color:#cfe7e1">
+      <h3 style="margin-bottom:8px">Check your own set in two minutes</h3>
+      <p style="margin-bottom:14px">Product, markets, where you are established — the checker returns the registrations, the registers and the identifiers.</p>
+      <a class="btn btn-primary" href={`${b}checker/`}>Run the free check →</a>
+      <a class="btn btn-ghost" href={`${b}checklist/`}>Download the checklist</a>
+    </div>
+
+    <h2 id="faq" style="margin-top:34px">9. Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Compiled from the PPWR (EU) 2025/40, the national registers and the marketplace compliance policies, checked
+      8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .flag { font-size: 1.05rem; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
