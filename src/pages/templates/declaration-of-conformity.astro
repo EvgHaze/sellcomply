@@ -1,0 +1,123 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'Which products need a declaration of conformity?',
+    a: 'Products covered by EU harmonisation legislation that requires CE marking: electrical equipment under EMC or LVD, radio equipment under RED, toys, PPE, machinery, medical devices and others. If no directive applies, there is no DoC — the GPSR applies instead.',
+  },
+  {
+    q: 'Who keeps the declaration?',
+    a: 'The manufacturer, for ten years, and it must be available to market surveillance authorities on request. The importer and the authorised representative usually hold a copy too.',
+  },
+  {
+    q: 'Does the DoC replace the GPSR risk assessment?',
+    a: 'No. The declaration states conformity with the directives; the GPSR risk analysis under Article 9 is a separate internal document about hazards and mitigation.',
+  },
+  {
+    q: 'Can I list several directives in one declaration?',
+    a: 'Yes, and that is normal. List only the directives that genuinely apply, and only the standards you actually applied and hold test evidence for.',
+  },
+];
+---
+<Base
+  title="EU declaration of conformity — free template"
+  description="The nine fields an EU declaration of conformity needs, with a copy-paste template for EMC, LVD, RED and RoHS, and the mistakes that void it."
+  path="/templates/declaration-of-conformity/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EU declaration of conformity template', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Declaration of conformity</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Free template</span>
+      <h1>EU declaration of conformity</h1>
+      <p>
+        The document in which the manufacturer takes responsibility for a CE-marked product. Nine fields, one page,
+        and a small set of mistakes that make it worthless in an enforcement case.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p>
+        The declaration is issued <strong>under the sole responsibility of the manufacturer</strong>. A declaration
+        that lists a directive the product does not fall under is worse than none: it is a written statement that the
+        product was never assessed against the rule you cited.
+      </p>
+    </div>
+
+    <article class="card" style="line-height:1.65">
+      <h2 style="margin-top:0;font-size:1.2rem">EU Declaration of Conformity</h2>
+      <div class="table-wrap" style="margin:12px 0 0">
+        <table>
+          <thead><tr><th>Field</th><th>What to write</th></tr></thead>
+          <tbody>
+            <tr><td>1. Product</td><td>[PRODUCT NAME], model [MODEL], batch [BATCH]</td></tr>
+            <tr><td>2. Manufacturer</td><td>[LEGAL NAME], [POSTAL ADDRESS], [COUNTRY]</td></tr>
+            <tr><td>3. EU representative</td><td>[NAME, ADDRESS] — or “not applicable” if the manufacturer is established in the EU</td></tr>
+            <tr><td>4. Object of the declaration</td><td>The product described above, including accessories supplied with it</td></tr>
+            <tr><td>5. Statement</td><td>This declaration of conformity is issued under the sole responsibility of the manufacturer.</td></tr>
+            <tr><td>6. Conformity</td><td>The object of the declaration is in conformity with the relevant Union harmonisation legislation: [DIRECTIVES].</td></tr>
+            <tr><td>7. Standards</td><td>[EN 62368-1:2020], [EN 55032:2015+A11:2020], [EN 55035:2017+A11:2020], [EN IEC 63000:2018]</td></tr>
+            <tr><td>8. Notified body</td><td>Not applicable — self-declaration. / [NB NUMBER] performed [TASK].</td></tr>
+            <tr><td>9. Signature</td><td>[NAME, POSITION], [PLACE], [DATE]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <h2 style="margin-top:30px">Which directive applies</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Directive</th><th>Applies to</th><th>Typical standards</th></tr></thead>
+        <tbody>
+          <tr><td>EMC 2014/30/EU</td><td>Anything with electronics</td><td>EN 55032, EN 55035</td></tr>
+          <tr><td>LVD 2014/35/EU</td><td>Mains voltage 50–1000 V AC</td><td>EN 62368-1</td></tr>
+          <tr><td>RED 2014/53/EU</td><td>Radio equipment, including Bluetooth and Wi-Fi</td><td>EN 300 328, EN 301 489, EN 62368-1</td></tr>
+          <tr><td>RoHS 2011/65/EU</td><td>Electrical and electronic equipment</td><td>EN IEC 63000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Four mistakes that void a declaration</h2>
+    <ul>
+      <li><strong>Citing a standard you did not test against.</strong> The declaration is evidence; an untested standard is a false statement.</li>
+      <li><strong>Naming a notified body that was not involved.</strong> Self-declaration and type-examination are different procedures.</li>
+      <li><strong>Signing without authority.</strong> The signatory must be able to bind the manufacturer.</li>
+      <li><strong>Not updating after a change.</strong> A new power supply or radio module can change the applicable standards.</li>
+    </ul>
+
+    <div class="callout">
+      <p>
+        The pack includes this as an editable DOCX with the directive reference table, plus the GPSR risk assessment
+        and the responsible person mandate.
+      </p>
+      <p style="margin-bottom:0"><a class="btn btn-primary" href={`${b}pack/`}>See the pack — €39 →</a></p>
+    </div>
+
+    <h2>Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">Template, not legal advice. Checked 8 December 2026.</p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
