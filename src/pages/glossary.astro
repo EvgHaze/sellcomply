@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const groups = [
+  {
+    title: 'Regulations',
+    terms: [
+      ['GPSR', 'General Product Safety Regulation (EU) 2023/988. Applies since 13 December 2024 to every consumer product placed on the EU market. Requires a responsible person, an internal risk assessment and four information elements in every distance-sales offer.', '/gpsr/'],
+      ['PPWR', 'Packaging and Packaging Waste Regulation (EU) 2025/40. Applies since 12 August 2026. Replaced the 1994 packaging directive and obliges marketplaces to verify producer registration before enabling a listing.', '/guides/ppwr-2027/'],
+      ['Battery Regulation', 'Regulation (EU) 2023/1542. Producer registration, labelling, collection targets and, from 18 February 2027, the battery passport for industrial, LMT and EV batteries.', '/epr/batteries/'],
+      ['WEEE Directive', 'Directive 2012/19/EU on waste electrical and electronic equipment. Transposed nationally, which is why registration is per country and per brand.', '/guides/weee-registration/'],
+      ['Regulation (EU) 2019/1020', 'Market surveillance regulation. Article 4(3) defines what a responsible person actually does: hold the documentation, cooperate with authorities, act on risks.', '/gpsr/responsible-person/'],
+      ['DSA', 'Digital Services Act (EU) 2022/2065. Its trader-traceability rules are the mechanism the PPWR leans on when it asks marketplaces to verify producers.', '/epr/'],
+    ],
+  },
+  {
+    title: 'Roles',
+    terms: [
+      ['Producer', 'The party that first places the packaged product on the market of a member state. For distance sales that is usually the seller, not the warehouse or the 3PL.', '/epr/'],
+      ['Responsible person', 'An economic operator established in the EU, answerable for a product under GPSR Article 16. Can be the manufacturer, an importer, an authorised representative or a fulfilment provider.', '/gpsr/responsible-person/'],
+      ['Authorised representative', 'A firm appointed in writing by a manufacturer outside the EU to act for it. Only counts as the responsible person if the mandate covers the GPSR tasks.', '/gpsr/responsible-person/'],
+      ['Importer', 'An EU-established operator that brings goods from outside the Union. Often doubles as the responsible person and as the packaging producer of record.', '/gpsr/'],
+      ['Fulfilment service provider', 'A warehouse or 3PL that stores and ships goods. Becomes the responsible person only where no manufacturer, importer or representative is established in the EU.', '/gpsr/responsible-person/'],
+      ['PRO', 'Producer responsibility organisation — the collection scheme you sign with and pay for volumes.', '/epr/packaging/'],
+    ],
+  },
+  {
+    title: 'Identifiers',
+    terms: [
+      ['EPR number', 'The identifier a national register issues. The format differs per country and marketplaces validate the format before the registration.', '/epr/numbers/'],
+      ['LUCID', 'The German packaging register run by the ZSVR. The number is DE followed by thirteen digits.', '/guides/lucid-registration/'],
+      ['IDU / UIN', 'The French unique identifier, issued per EPR scheme through ADEME’s SYDEREP register. One per scheme, not one for everything.', '/epr/france/'],
+      ['BDO', 'The Polish register covering packaging, electricals and batteries. One number, three obligations.', '/epr/poland/'],
+      ['CONAI', 'The Italian packaging consortium system. Registration is followed by an annual environmental declaration.', '/epr/italy/'],
+      ['EAK', 'The Austrian body that handles packaging, WEEE and battery registration in one place.', '/epr/austria/'],
+    ],
+  },
+  {
+    title: 'Marketplace terms',
+    terms: [
+      ['EPR compliance form', 'The per-country field where Amazon, eBay, Etsy or OTTO collect your registration number. Each platform validates independently.', '/guides/amazon-epr-requirements/'],
+      ['Listing block', 'The four GPSR Article 19 elements that must appear in the offer itself: manufacturer, responsible person, product identification, warnings.', '/gpsr/'],
+      ['Age gate', 'The interstitial that confirms the visitor is an adult. Required for adult content, not for ordinary e-commerce.', '/'],
+      ['Declaration of conformity', 'The document in which the manufacturer declares a CE-marked product conforms to the applicable directives. Kept for ten years.', '/guides/gpsr-checklist/'],
+    ],
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    name: 'EU compliance glossary',
+    hasDefinedTerm: groups.flatMap((g) =>
+      g.terms.map(([term, def]) => ({ '@type': 'DefinedTerm', name: term, description: def })),
+    ),
+  },
+];
+---
+<Base
+  title="EU compliance glossary — GPSR, EPR, PPWR, WEEE"
+  description="Plain-language definitions of the terms that decide whether a listing stays live: producer, responsible person, EPR number, LUCID, IDU, BDO and the rest."
+  path="/glossary/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Glossary</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Reference</span>
+      <h1>Glossary</h1>
+      <p>
+        The vocabulary is the hard part: half the confusion in EU compliance comes from two documents using the
+        same word for different things. Definitions here are short and linked to the page that goes deeper.
+      </p>
+    </div>
+
+    {groups.map((g) => (
+      <section style="padding:10px 0 0">
+        <h2 style="font-size:1.25rem;margin-bottom:10px">{g.title}</h2>
+        <dl style="margin:0 0 26px">
+          {g.terms.map(([term, def, href]) => (
+            <div style="padding:12px 0;border-bottom:1px solid var(--line)">
+              <dt style="font-weight:640;margin-bottom:3px">{term}</dt>
+              <dd style="margin:0;color:var(--muted);font-size:.95rem">{def} <a href={`${b}${href.replace(/^\//, '')}`} style="white-space:nowrap">Read more →</a></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+
+    <p class="disclaimer">
+      Definitions summarise the regulations and national practice, checked 8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
