@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { COUNTRIES } from '../../data/countries';
+import { schemeById } from '../../data/schemes';
+
+const b = import.meta.env.BASE_URL;
+
+const scheme = schemeById('textiles')!;
+const rows = COUNTRIES.map((c) => ({
+  name: c.name,
+  slug: c.slug,
+  flag: c.flag,
+  register: c.textiles?.register ?? 'No scheme yet',
+  id: c.textiles?.idLabel ?? '—',
+  tier: c.tier,
+}));
+
+const faqs = [
+  {
+    q: 'Which countries have a textile EPR scheme?',
+    a: 'France (Refashion), the Netherlands (UPV Textiel) and Spain are live; the EU-wide textile EPR under the amended Waste Framework Directive is coming. Check the country page before assuming a market is out of scope.',
+  },
+  {
+    q: 'Does print-on-demand avoid the obligation?',
+    a: 'Usually not. The producer is the party placing the branded product on the market, which is normally the seller even when a production partner prints and ships.',
+  },
+  {
+    q: 'Do shoes fall under the same scheme as clothing?',
+    a: 'In France, Refashion covers clothing, household linen and footwear, but the reporting categories differ. In other markets the split can be different again.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'France prices by units placed on the market and fibre mix; expect €50–500 a year for a small catalogue, with the minimum band applying to most micro-sellers.',
+  },
+];
+---
+<Base
+  title="Textile EPR registration — France, Netherlands, Spain"
+  description="Textile producer responsibility in the EU: where the schemes are live, how to register, and why print-on-demand sellers are still the producer."
+  path="/epr/textiles/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'Textile EPR registration in the EU', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}epr/`}>EPR</a><span>/</span>Textiles</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Textiles · live schemes</span>
+      <h1>Textile EPR registration</h1>
+      <p>
+        Textile producer responsibility is live in France, the Netherlands and Spain, and spreading. Clothing,
+        footwear and household textiles each sit under different schemes in some countries.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>{scheme.legalBasis}</strong></p>
+    </div>
+
+    <h2>Who is the producer</h2>
+    <p>{scheme.who}</p>
+
+    <h2>The registers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Register</th><th>Identifier</th><th></th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td style="white-space:nowrap"><span class="flag">{r.flag}</span> <strong>{r.name}</strong></td>
+              <td style="font-size:.87rem">{r.register}</td>
+              <td style="font-size:.87rem">{r.id}</td>
+              <td>{r.tier === 1 ? <a href={`${b}epr/${r.slug}/`}>Guide →</a> : <a href={`${b}epr/${r.slug}/`}>Summary →</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:32px">The five steps</h2>
+    <div class="steps" style="margin-bottom:28px">
+      {scheme.steps.map((s) => (
+        <div class="step"><div>{s}</div></div>
+      ))}
+    </div>
+
+    <h2>Where sellers lose money</h2>
+    <div class="grid grid-2">
+      {scheme.mistakes.map((m) => (
+        <div class="card" style="box-shadow:none"><p style="margin:0">{m}</p></div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:32px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p style="margin-top:24px"><a class="btn btn-primary" href={`${b}checker/`}>Check my textile obligations →</a></p>
+
+    <p class="disclaimer">
+      Compiled from the PPWR (EU) 2025/40 and the national registers, checked 8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .flag { font-size: 1.05rem; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

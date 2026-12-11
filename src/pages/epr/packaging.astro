@@ -1,0 +1,121 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { COUNTRIES } from '../../data/countries';
+import { schemeById } from '../../data/schemes';
+
+const b = import.meta.env.BASE_URL;
+
+const scheme = schemeById('packaging')!;
+const rows = COUNTRIES.map((c) => ({
+  name: c.name,
+  slug: c.slug,
+  flag: c.flag,
+  register: c.packaging.register ?? '—',
+  id: c.packaging.idLabel ?? '—',
+  tier: c.tier,
+}));
+
+const faqs = [
+  {
+    q: 'Do I need a separate packaging registration for every country?',
+    a: 'Yes. Each member state runs its own register and issues its own identifier. There is no EU-wide packaging registration, and the PPWR did not create one — it made the existing national obligation enforceable at the marketplace level.',
+  },
+  {
+    q: 'Is the registration the same as the recycling fee?',
+    a: 'No. Registration gives you a number. The fee comes from a contract with a collection scheme, based on the material and weight you put on the market. Sellers who only register are registered but not compliant.',
+  },
+  {
+    q: 'What does it cost for a small seller?',
+    a: 'Typically €50–600 a year per country depending on material and volume, with most small sellers landing on the minimum band. Glass and composite materials cost more than paper and plastic.',
+  },
+  {
+    q: 'What happens if I sell only a few units?',
+    a: 'Most schemes apply a minimum fee rather than an exemption. There is no meaningful small-seller carve-out for a few parcels a year.',
+  },
+];
+---
+<Base
+  title="Packaging EPR registration — the 27 EU registers"
+  description="Which packaging register to use in each EU country, the identifier a marketplace expects, the steps and the fees — without the agency pitch."
+  path="/epr/packaging/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'Packaging EPR registration in the EU', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}epr/`}>EPR</a><span>/</span>Packaging</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Packaging · 27 markets</span>
+      <h1>Packaging EPR registration</h1>
+      <p>
+        Packaging is the one scheme that applies to almost every seller in every member state. It is also the one
+        most often registered but not complied with: the number is free, the contract behind it is not.
+      </p>
+    </div>
+
+    <div class="callout warn">
+      <p><strong>{scheme.legalBasis}</strong></p>
+    </div>
+
+    <h2>Who is the producer</h2>
+    <p>{scheme.who}</p>
+
+    <h2>The registers</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Country</th><th>Register</th><th>Identifier</th><th></th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr>
+              <td style="white-space:nowrap"><span class="flag">{r.flag}</span> <strong>{r.name}</strong></td>
+              <td style="font-size:.87rem">{r.register}</td>
+              <td style="font-size:.87rem">{r.id}</td>
+              <td>{r.tier === 1 ? <a href={`${b}epr/${r.slug}/`}>Guide →</a> : <a href={`${b}epr/${r.slug}/`}>Summary →</a>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:32px">The five steps</h2>
+    <div class="steps" style="margin-bottom:28px">
+      {scheme.steps.map((s) => (
+        <div class="step"><div>{s}</div></div>
+      ))}
+    </div>
+
+    <h2>Where sellers lose money</h2>
+    <div class="grid grid-2">
+      {scheme.mistakes.map((m) => (
+        <div class="card" style="box-shadow:none"><p style="margin:0">{m}</p></div>
+      ))}
+    </div>
+
+    <h2 style="margin-top:32px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p style="margin-top:24px"><a class="btn btn-primary" href={`${b}checker/`}>Check my packaging obligations →</a></p>
+
+    <p class="disclaimer">
+      Compiled from the PPWR (EU) 2025/40 and the national registers, checked 8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .flag { font-size: 1.05rem; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
