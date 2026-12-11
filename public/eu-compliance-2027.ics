@@ -1,0 +1,62 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//SellComply//EU compliance 2027//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:EU compliance 2027 (SellComply)
+X-WR-TIMEZONE:Europe/Berlin
+BEGIN:VEVENT
+UID:20270115-76630@sellcomply.eu
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270131
+SUMMARY:Q1 EPR declarations open
+DESCRIPTION:Reconcile last year's forecast against volumes actually placed on the market. Germany, Netherlands, Belgium, Austria, Poland typically close in this window. Confirm the exact date with your scheme.
+CATEGORIES:Declarations
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-4544@sellcomply.eu
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270218
+SUMMARY:Battery passport applies
+DESCRIPTION:Battery Regulation (EU) 2023/1542: passport for industrial batteries above 2 kWh, LMT batteries and EV batteries.
+CATEGORIES:Battery Regulation
+END:VEVENT
+BEGIN:VEVENT
+UID:20270301-27517@sellcomply.eu
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270531
+SUMMARY:Packaging declarations and contributions
+DESCRIPTION:Italy (CONAI environmental declaration), Spain (regional), Portugal, France. Fees are eco-modulated, so a material change changes the invoice.
+CATEGORIES:Declarations
+END:VEVENT
+BEGIN:VEVENT
+UID:20270401-69655@sellcomply.eu
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270630
+SUMMARY:WEEE and battery declarations
+DESCRIPTION:Declare units and weight for the previous year in the markets where you are registered.
+CATEGORIES:Declarations
+END:VEVENT
+BEGIN:VEVENT
+UID:20270901-2494@sellcomply.eu
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20271215
+SUMMARY:New market entries; prepare for 2028 labelling
+DESCRIPTION:Adding a country means a new registration, not a translation. PPWR harmonised labelling applies from 12 August 2028.
+CATEGORIES:Planning
+END:VEVENT
+BEGIN:VEVENT
+UID:20280812-97500@sellcomply.eu
+DTSTAMP:20261208T000000Z
+DTSTART;VALUE=DATE:20280812
+DTEND;VALUE=DATE:20280812
+SUMMARY:PPWR harmonised EU sorting label applies
+DESCRIPTION:The single EU sorting label replaces the national patchwork: artwork approved earlier will need re-cutting.
+CATEGORIES:PPWR
+END:VEVENT
+END:VCALENDAR
