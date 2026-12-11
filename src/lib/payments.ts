@@ -17,6 +17,9 @@ export interface Rail {
   icon: 'card' | 'crypto' | 'ru';
 }
 
+/** Project receiving wallet. Key file lives outside git (ops/wallet/). */
+export const EVM = '0x8267731a39aEf03490b95Fe3d0a0A2EF88760b70';
+
 export const PRICE = {
   amount: 39,
   currency: 'EUR',
@@ -54,8 +57,6 @@ export const RAILS: Rail[] = [
 ];
 
 /** Wallet addresses for direct settlement, per asset. */
-const EVM = '0x8267731a39aEf03490b95Fe3d0a0A2EF88760b70';
-
 export const WALLETS = [
   { asset: 'ETH', network: 'Ethereum mainnet', address: EVM },
   { asset: 'USDC', network: 'ERC20 (Ethereum)', address: EVM },
