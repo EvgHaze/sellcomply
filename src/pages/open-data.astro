@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+import { COUNTRIES } from '../data/countries';
+
+const b = import.meta.env.BASE_URL;
+const jsonUrl = `${SITE.url}/data.json`;
+const repoUrl = 'https://github.com/EvgHaze/eu-epr-registers';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'EU EPR producer registers',
+    description:
+      'Extended producer responsibility registers, authorities and identifier formats for packaging, WEEE, batteries and textiles in the 27 EU member states.',
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creator: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+    dateModified: SITE.lastVerified,
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        contentUrl: jsonUrl,
+        encodingFormat: 'application/json',
+        name: 'Full dataset (JSON)',
+      },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Open data', item: SITE.url + '/open-data/' },
+    ],
+  },
+];
+const sample = `{
+  "countries": [
+    {
+      "code": "DE",
+      "slug": "germany",
+      "name": "Germany",
+      "tier": 1,
+      "confidence": "high",
+      "packaging": { "required": true, "register": "LUCID ...", "idLabel": "DE + 13 digits" },
+      "weee":      { "required": true, "register": "stiftung ear ..." },
+      "batteries": { "required": true, "register": "stiftung ear (BattG) ..." }
+    }
+  ],
+  "schemes":   [ ... ],
+  "categories":[ ... ],
+  "langs":     [ ... ]
+}`;
+const sampleHtml = sample.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+---
+<Base
+  title="Open data — EU EPR registers by country"
+  description="Free JSON dataset of EU extended producer responsibility registers, authorities and identifier formats for 27 member states. CC BY 4.0."
+  path="/open-data/"
+  jsonLd={jsonLd}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span>Open data</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">CC BY 4.0 · last checked 8 December 2026</span>
+      <h1>The country data, as a dataset</h1>
+      <p>
+        Everything the checker knows is published as JSON: 27 member states, four schemes, the register, the
+        authority, the identifier format and a confidence flag for every entry. Use it, mirror it, build on it —
+        just credit the source.
+      </p>
+    </div>
+
+    <div class="card" style="display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+      <div>
+        <h3 style="margin:0 0 4px">data.json</h3>
+        <p style="margin:0;color:var(--muted);font-size:.9rem">60 KB · JSON · {COUNTRIES.length} countries · updated with the site</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-primary" href={jsonUrl} target="_blank" rel="noopener">Download JSON</a>
+        <a class="btn btn-ghost" href={repoUrl} target="_blank" rel="noopener">Mirror on GitHub</a>
+      </div>
+    </div>
+
+    <h2 style="margin-top:32px">Shape of the data</h2>
+<pre style="background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:auto;font-size:.82rem;line-height:1.5"><code set:html={sampleHtml}></code></pre>
+
+    <h2>What the fields mean</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td><code>tier</code></td><td><code>1</code> = verified against the register; <code>2</code> = obligation certain, operator to confirm</td></tr>
+          <tr><td><code>confidence</code></td><td><code>high</code> or <code>medium</code> — drives the “summary” label on the site</td></tr>
+          <tr><td><code>required</code></td><td>Whether the scheme applies to a producer placing relevant goods on that market</td></tr>
+          <tr><td><code>register</code></td><td>Register or producer responsibility organisation you sign with</td></tr>
+          <tr><td><code>idLabel</code></td><td>The identifier a marketplace form expects</td></tr>
+          <tr><td><code>notes</code></td><td>The mistake sellers make in that market</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Licence and attribution</h2>
+    <p>
+      The dataset is licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
+      Attribute it as: <em>“Source: SellComply, EU EPR registers dataset (sellcomply.eu/open-data), CC BY 4.0.”</em>
+      The site’s prose and the paid pack are not covered by this licence.
+    </p>
+
+    <h2>Accuracy</h2>
+    <p>
+      The data is a research summary, not an official register feed. Where a market could not be verified against a
+      primary source it is flagged <code>confidence: "medium"</code> and links to the national register. Always
+      confirm before paying a fee or filing a declaration.
+    </p>
+
+    <p class="disclaimer">
+      Not legal advice. Corrections are welcome at <a href="mailto:hello@sellcomply.eu">hello@sellcomply.eu</a> and
+      are applied to the dataset, the site and the changelog.
+    </p>
+  </div>
+</Base>
