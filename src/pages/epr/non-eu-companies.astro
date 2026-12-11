@@ -1,0 +1,130 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+import { COUNTRIES } from '../../data/countries';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'Can a company outside the EU register for EPR?',
+    a: 'In most member states, yes. The register is open to any producer placing goods on that market, wherever it is established. The practical obstacles are a local representative or fiscal representative in a few countries, a European payment method for the scheme fees, and the separate GPSR requirement for an EU responsible person.',
+  },
+  {
+    q: 'Do I need a local company to register in Germany?',
+    a: 'No. The LUCID register accepts producers established outside Germany, and foreign companies hold registrations directly. Many appoint a German authorised representative for correspondence, but that is a commercial choice, not a legal precondition.',
+  },
+  {
+    q: 'Which countries require a local representative?',
+    a: 'It varies by scheme and changes. Italy has historically required a fiscal representative for the CONAI contribution. Spain registers per autonomous community, which in practice requires a local address or an agent. Always confirm the current requirement on the register before paying.',
+  },
+  {
+    q: 'Can I register once and use an EU subsidiary for everything?',
+    a: 'If the subsidiary is the entity placing the product on the market, it can be the producer for EPR and the responsible person under the GPSR. That is the cleanest structure, and the reason many non-EU sellers form an EU entity once volumes justify it.',
+  },
+];
+---
+<Base
+  title="EPR registration for non-EU companies"
+  description="Can a company outside the EU register as a producer? What the registers accept, where a local representative is needed, and how it fits with the GPSR responsible person."
+  path="/epr/non-eu-companies/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'EPR registration for non-EU companies', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}epr/`}>EPR</a><span>/</span>Non-EU companies</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Registration · non-EU sellers</span>
+      <h1>Can a non-EU company register for EPR?</h1>
+      <p>
+        Short answer: in almost every member state, yes. The longer answer is about the three things that actually
+        block a registration — a local representative, a European payment method, and the GPSR role that sits
+        separately.
+      </p>
+    </div>
+
+    <div class="callout">
+      <p>
+        The register does not ask where you are established. It asks whether you place the product on that market.
+        Distance selling to a consumer counts, even when the parcel ships from outside the EU.
+      </p>
+    </div>
+
+    <h2>The three practical blockers</h2>
+    <div class="grid" style="gap:12px">
+      <div class="obligation">
+        <h4>1. A local or fiscal representative</h4>
+        <p style="margin:0">A minority of schemes require one for non-resident producers — Italy has historically required a fiscal representative for the packaging contribution, and Spain registers per autonomous community. Most do not.</p>
+      </div>
+      <div class="obligation">
+        <h4>2. A European payment method</h4>
+        <p style="margin:0">Scheme fees are usually invoiced in euros and paid by SEPA transfer or a European card. A non-EU company without a European bank account needs an agent or a payment intermediary.</p>
+      </div>
+      <div class="obligation">
+        <h4>3. The GPSR role, which is separate</h4>
+        <p style="margin:0">EPR registration does not satisfy Article 16. A non-EU manufacturer still needs an EU-established responsible person, which is a different contract with a different counterparty.</p>
+      </div>
+    </div>
+
+    <h2>Where the registers are open</h2>
+    <div class="table-wrap" style="margin-top:8px">
+      <table>
+        <thead><tr><th>Country</th><th>Register</th><th>Open to non-EU producers</th></tr></thead>
+        <tbody>
+          {COUNTRIES.filter((c) => c.tier === 1).map((c) => (
+            <tr>
+              <td style="white-space:nowrap"><span class="flag">{c.flag}</span> <strong>{c.name}</strong></td>
+              <td style="font-size:.87rem">{c.packaging.register}</td>
+              <td style="font-size:.87rem">Yes, with the caveats above</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2>What usually makes sellers form an EU company</h2>
+    <p>
+      Not the registration itself — the operations around it: a European bank account to pay scheme invoices, a VAT
+      registration to reclaim input tax, an entity that can act as the responsible person, and marketplace accounts
+      that prefer an EU-established seller. None of it is required by the packaging law; all of it becomes cheaper
+      than the workarounds once the volume is real.
+    </p>
+
+    <h2>The order of work for a non-EU seller</h2>
+    <ol>
+      <li>Decide who the producer is — you, or an EU importer who takes title.</li>
+      <li>Appoint the EU responsible person (GPSR Article 16).</li>
+      <li>Register for packaging EPR in the first market and license the volumes.</li>
+      <li>Add WEEE, batteries and textiles as the product requires.</li>
+      <li>Only then expand to more countries — each one is a new registration, not a translation.</li>
+    </ol>
+
+    <p style="margin-top:22px"><a class="btn btn-primary" href={`${b}checker/`}>Check my registration set →</a></p>
+
+    <h2 style="margin-top:30px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Based on the national register requirements and the PPWR, checked 8 December 2026. Requirements change;
+      confirm on the register before paying. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .flag { font-size: 1.05rem; }
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>
