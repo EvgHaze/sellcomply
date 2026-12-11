@@ -303,3 +303,11 @@ textarea { min-height: 90px; resize: vertical; }
   .print-only { display: block !important; }
 }
 .print-only { display: none; }
+
+/* Embedded tool mode (?embed=1) */
+.embed .announce,
+.embed .site-header,
+.embed .site-footer,
+.embed .breadcrumbs { display: none !important; }
+.embed .hero { padding-top: 24px; }
+.embed main { padding-bottom: 24px; }

@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const where = [
+  ['Germany — LUCID', 'The number is in the ZSVR producer portal under your registration, and on the registration confirmation PDF. Format: DE + 13 digits.'],
+  ['France — SYDEREP', 'Every scheme produces its own IDU in the ADEME SYDEREP account. The certificate is per scheme, so packaging and textiles are two different documents.'],
+  ['Italy — CONAI', 'The registration number appears on the CONAI membership confirmation; the environmental declaration is filed separately each year.'],
+  ['Poland — BDO', 'The BDO number is issued at the marshal office and appears on the entry certificate. One number covers packaging, electricals and batteries.'],
+  ['Spain', 'Registration is regional: the number comes from the autonomous community register, not from a national portal.'],
+  ['Netherlands — Afvalfonds', 'The account number is in the Afvalfonds producer portal, together with the annual declaration history.'],
+];
+
+const faqs = [
+  {
+    q: 'The marketplace says the number is invalid, but I am registered. Why?',
+    a: 'Three usual causes: the format does not match the country field, the number belongs to a different legal entity than the seller account, or the registration was closed. Check the entity first — it is the cause that is hardest to spot.',
+  },
+  {
+    q: 'I lost the certificate. Can I re-download it?',
+    a: 'Yes, from the register or scheme portal: LUCID, SYDEREP, BDO and EAK all keep the issued documents in the account. If the account was closed, the scheme can reissue a confirmation.',
+  },
+  {
+    q: 'Is the scheme contract number the same as the EPR number?',
+    a: 'No. The register issues the identifier the marketplace validates; the scheme contract number is a commercial reference. They are different documents from different organisations, even when the same body runs both.',
+  },
+  {
+    q: 'Can I use my importer’s number?',
+    a: 'Only if the importer is the producer of record for that product and the marketplace accepts it for your listing. In most cases the number must belong to the entity selling, which is why sellers register themselves.',
+  },
+];
+---
+<Base
+  title="How to find your EPR number"
+  description="Where the EPR registration number actually lives in each register, what it looks like, and why a valid number gets rejected by a marketplace."
+  path="/epr/find-your-number/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'How to find your EPR number', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}epr/`}>EPR</a><span>/</span>Find your number</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">Practical</span>
+      <h1>Where your EPR number actually is</h1>
+      <p>
+        Sellers often register, then spend an hour looking for the number. It lives in the register portal and on the
+        confirmation PDF — not on the scheme invoice.
+      </p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Register</th><th>Where to find it</th></tr></thead>
+        <tbody>
+          {where.map(([r, d]) => (
+            <tr><td style="white-space:nowrap"><strong>{r}</strong></td><td style="font-size:.9rem">{d}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <h2 style="margin-top:30px">The three documents you will be asked for</h2>
+    <div class="grid" style="gap:12px">
+      <div class="obligation"><h4>Registration confirmation</h4><p style="margin:0">The PDF the register issues. Marketplaces ask for it when the number passes the form but fails the lookup.</p></div>
+      <div class="obligation"><h4>Scheme contract</h4><p style="margin:0">The agreement with the collection scheme. It proves the volumes are licensed, not just registered.</p></div>
+      <div class="obligation"><h4>Annual declaration</h4><p style="margin:0">The filed volumes. An authority asking whether you are compliant will want this before the certificate.</p></div>
+    </div>
+
+    <h2>Why a valid number gets rejected</h2>
+    <ol>
+      <li><strong>Wrong country field.</strong> A German number pasted into the French field fails the format check instantly.</li>
+      <li><strong>Wrong entity.</strong> The registration is tied to a legal entity; a rebrand or a new company needs a new registration.</li>
+      <li><strong>Closed registration.</strong> Non-payment or a missed declaration can close it, and the portal still shows the old number.</li>
+      <li><strong>Scheme not licensed.</strong> The number exists, the contract does not, and a check against the scheme returns nothing.</li>
+    </ol>
+
+    <p style="margin-top:22px">
+      <a class="btn btn-primary" href={`${b}epr/numbers/`}>EPR number formats by country →</a>
+      <a class="btn btn-ghost" href={`${b}checker/`}>Check what I need →</a>
+    </p>
+
+    <h2 style="margin-top:30px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Practical summary of the national registers, checked 8 December 2026. Portals change; if a path has moved, the
+      register’s help section is the authoritative source. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

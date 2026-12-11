@@ -1,0 +1,111 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../lib/site';
+
+const b = import.meta.env.BASE_URL;
+
+const faqs = [
+  {
+    q: 'Is there a required label size?',
+    a: 'No. The GPSR does not prescribe dimensions. The information must be clear, legible and indelible, and it has to survive the parcel. In practice 6–8 pt is the floor for a printed label; below that an authority can argue it is not legible.',
+  },
+  {
+    q: 'Can the label be only a QR code?',
+    a: 'Not on its own for Article 16(3). The name, postal address and email of the responsible person must be readable without a device. A QR code can carry additional information, not replace the required text.',
+  },
+  {
+    q: 'Does the label have to be in every EU language?',
+    a: 'Only in the language of the market where the product is sold. A multi-language label is allowed if every block is complete, which is why the generator prints one block per language.',
+  },
+  {
+    q: 'What about the WEEE symbol and the CE mark?',
+    a: 'They are separate obligations from sector and waste law. Do not cover them with the GPSR label: place the label where the existing marks stay visible.',
+  },
+];
+---
+<Base
+  title="GPSR label requirements — what has to be printed"
+  description="Article 16(3) in practice: the four blocks on the label, where to place it, which language, and the mistakes that get a product refused at the marketplace."
+  path="/gpsr/label-requirements/"
+  jsonLd={[
+    { '@context': 'https://schema.org', '@type': 'Article', headline: 'GPSR label requirements', dateModified: SITE.lastVerified },
+    { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ]}
+>
+  <div class="wrap narrow">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href={b}>Home</a><span>/</span><a href={`${b}gpsr/`}>GPSR</a><span>/</span>Label requirements</nav>
+
+    <div class="page-head">
+      <span class="eyebrow">GPSR Article 16(3)</span>
+      <h1>What has to be printed on the label</h1>
+      <p>
+        The regulation asks for four things on the product, its packaging, the parcel or an accompanying document.
+        Everything else — size, layout, colour — is yours to decide, as long as the information is legible.
+      </p>
+    </div>
+
+    <h2>The four blocks</h2>
+    <div class="grid" style="gap:12px">
+      <div class="obligation"><h4>1. The manufacturer</h4><p style="margin:0">Name, registered trade name or trade mark, postal address and an email or other electronic address. The legal entity, not a trading slogan.</p></div>
+      <div class="obligation"><h4>2. The EU responsible person</h4><p style="margin:0">Required when the manufacturer is established outside the EU. Same detail: name, postal address, email. A UK, US or Chinese address does not satisfy this block.</p></div>
+      <div class="obligation"><h4>3. Product identification</h4><p style="margin:0">Product name, type or model, and the batch or serial number where one exists. Enough for a consumer and an authority to identify the exact item.</p></div>
+      <div class="obligation"><h4>4. Warnings and safety information</h4><p style="margin:0">Any warning that must accompany the product, in the language consumers understand in the destination country.</p></div>
+    </div>
+
+    <h2>Where it can go</h2>
+    <p>Any one of these satisfies the article:</p>
+    <ul>
+      <li>on the product itself;</li>
+      <li>on the packaging;</li>
+      <li>on the parcel;</li>
+      <li>in an accompanying document inside the parcel.</li>
+    </ul>
+    <p>
+      For small items the accompanying document is the practical route, but it must actually travel with the order —
+      a PDF emailed after purchase is not an accompanying document.
+    </p>
+
+    <h2>Language</h2>
+    <p>
+      The rule is the language of the member state where the product is made available. German for Germany and
+      Austria, French for France and Belgium, Dutch for the Netherlands and Belgium, and so on. English is accepted
+      in Ireland and Malta.
+    </p>
+
+    <h2>Five mistakes that get a product refused</h2>
+    <ol>
+      <li><strong>Putting only the distributor.</strong> A reseller address is not the manufacturer and not the responsible person.</li>
+      <li><strong>Using a PO box.</strong> A postal address is required; a PO box is not one.</li>
+      <li><strong>Forgetting the batch number.</strong> Without it the traceability requirement in Article 10 cannot be met.</li>
+      <li><strong>Covering the CE mark or the wheelie bin.</strong> The new label must not obscure existing required marks.</li>
+      <li><strong>Label in the wrong language.</strong> The single most common rejection reason on a German or French listing.</li>
+    </ol>
+
+    <div class="card" style="margin-top:26px;background:var(--bg-tint);border-color:#cfe7e1">
+      <h3 style="margin-bottom:8px">Generate it in 24 languages</h3>
+      <p style="margin-bottom:14px">Fill the fields once and print the label plus the Article 19 listing block — free, no signup.</p>
+      <a class="btn btn-primary" href={`${b}gpsr/label-generator/`}>Open the label generator →</a>
+    </div>
+
+    <h2 style="margin-top:32px">Questions</h2>
+    {faqs.map((f) => (
+      <details class="faq-item">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+
+    <p class="disclaimer">
+      Summary of Regulation (EU) 2023/988, Article 16(3) and Article 19, checked 8 December 2026. Not legal advice.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .faq-item { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  .faq-item summary { cursor: pointer; font-weight: 600; font-size: 1.02rem; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; float: right; color: var(--muted); }
+  .faq-item[open] summary::after { content: '–'; }
+  .faq-item p { margin: 10px 0 0; color: var(--muted); font-size: .96rem; }
+</style>

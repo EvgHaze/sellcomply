@@ -84,6 +84,12 @@ const blocks = [org, site, ...jsonLd];
     )}
   </head>
   <body>
+    <script is:inline>
+      // ?embed=1 strips the chrome so the tool can be iframed by partner sites.
+      if (new URLSearchParams(location.search).get('embed') === '1') {
+        document.documentElement.classList.add('embed');
+      }
+    </script>
     <a class="skip" href="#main">Skip to content</a>
 
     <div class="announce">
